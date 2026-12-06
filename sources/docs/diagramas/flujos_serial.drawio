@@ -1,0 +1,1173 @@
+<mxfile host="Electron" pages="22">
+  <diagram id="f_serial_init" name="f_serial_init">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1169" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="si_start" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="START&lt;div&gt;f_serial_init" vertex="1">
+          <mxGeometry height="60" width="240" x="300" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="si_cfg" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="M_CONFIG_USART&lt;div&gt;38400 baudios, 8N1" vertex="1">
+          <mxGeometry height="60" width="240" x="300" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="si_buf" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="Vaciar el buffer&lt;div&gt;G_COMM_INDEX_ISR = 0&lt;div&gt;G_COMM_LENGTH_ISR = 0" vertex="1">
+          <mxGeometry height="80" width="240" x="300" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="si_sem" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="G_COMM_STATE_ISR = COMM_IDLE" vertex="1">
+          <mxGeometry height="50" width="240" x="300" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="si_en" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="M_ENABLE_USART&lt;div&gt;prende transmisor y receptor" vertex="1">
+          <mxGeometry height="60" width="240" x="300" y="530" as="geometry" />
+        </mxCell>
+        <mxCell id="si_flush" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="M_USART_FLUSH&lt;div&gt;vacia el receptor: lee y descarta&lt;div&gt;todo byte que haya quedado" vertex="1">
+          <mxGeometry height="80" width="240" x="300" y="630" as="geometry" />
+        </mxCell>
+        <mxCell id="si_rx" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="M_ENABLE_RX_INT&lt;div&gt;interrupcion por byte recibido" vertex="1">
+          <mxGeometry height="60" width="240" x="300" y="750" as="geometry" />
+        </mxCell>
+        <mxCell id="si_end" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="RETURN" vertex="1">
+          <mxGeometry height="50" width="240" x="300" y="850" as="geometry" />
+        </mxCell>
+        <mxCell id="si_e1" edge="1" parent="1" source="si_start" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="si_cfg" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="si_e3" edge="1" parent="1" source="si_cfg" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="si_buf" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="si_e4" edge="1" parent="1" source="si_buf" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="si_sem" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="si_e5" edge="1" parent="1" source="si_sem" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="si_en" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="si_e6" edge="1" parent="1" source="si_en" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="si_flush" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="si_e7" edge="1" parent="1" source="si_flush" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="si_rx" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="si_e8" edge="1" parent="1" source="si_rx" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="si_end" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="si_nota" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=12;spacing=8;fillColor=#f5f5f5;strokeColor=#999999;whiteSpace=wrap;" value="&lt;b&gt;f_serial_init (serial.c)&lt;/b&gt; - la llama main solo si el jumper de DEBUG esta puesto. Corre antes de sei().&lt;div&gt;&lt;div&gt;&lt;b&gt;Orden:&lt;/b&gt; primero el USART configurado; despues buffer y semaforo; se prende el USART, se vacia el receptor y recien al final la interrupcion de RX.&lt;div&gt;&lt;div&gt;&lt;b&gt;M_USART_FLUSH (en amarillo, agregado):&lt;/b&gt; un jmp 0 no borra los registros del USART. Si quedo un byte sin leer, su flag sigue levantado y en el sei() la interrupcion se dispara al instante. Visto en el banco: el micro quedaba reiniciandose para siempre sin mandar el OK.&lt;div&gt;&lt;div&gt;&lt;b&gt;Lo que NO se habilita aca:&lt;/b&gt; M_ENABLE_EMPTY_DATA_INT y M_ENABLE_TX_DONE_INT. Se prenden en f_serial_start_tx.&lt;div&gt;&lt;div&gt;&lt;b&gt;Buffer unico para RX y TX&lt;/b&gt; (protocolo por turnos): G_COMM_BUFFER_ISR (128 bytes), G_COMM_INDEX_ISR, G_COMM_LENGTH_ISR. Compartidas con las ISR, volatile." vertex="1">
+          <mxGeometry height="460" width="520" x="600" y="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="f_serial_send_ack" name="f_serial_send_ack">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="f_serial_send_ack_0" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="START&lt;div&gt;f_serial_send_ack" vertex="1">
+          <mxGeometry height="60" width="260" x="300" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="f_serial_send_ack_1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="Copiar ACK_FRAME (flash)&lt;div&gt;a G_COMM_BUFFER_ISR (7 bytes)" vertex="1">
+          <mxGeometry height="70" width="260" x="300" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="f_serial_send_ack_2" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="f_serial_start_tx (7)" vertex="1">
+          <mxGeometry height="60" width="260" x="300" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="f_serial_send_ack_3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="RETURN" vertex="1">
+          <mxGeometry height="50" width="260" x="300" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="f_serial_send_ack_e0" edge="1" parent="1" source="f_serial_send_ack_0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="f_serial_send_ack_1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f_serial_send_ack_e1" edge="1" parent="1" source="f_serial_send_ack_1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="f_serial_send_ack_2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f_serial_send_ack_e2" edge="1" parent="1" source="f_serial_send_ack_2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="f_serial_send_ack_3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f_serial_send_ack_nota" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=12;spacing=8;fillColor=#f5f5f5;strokeColor=#999999;whiteSpace=wrap;" value="&lt;b&gt;f_serial_send_ack (serial.c)&lt;/b&gt; - manda el OK.&lt;div&gt;&lt;div&gt;Se puede llamar en cualquier momento: al arrancar, o como respuesta a un frame recibido.&lt;div&gt;&lt;div&gt;Con el protocolo de turnos (half duplex) nunca se recibe en medio de una transmision: no hace falta chequear nada.&lt;div&gt;&lt;div&gt;ACK_FRAME es fijo y vive en la flash: FE FE 01 00 01 FF FF (START, CMD OK, LONGITUD 0, CHKSUM, END)." vertex="1">
+          <mxGeometry height="220" width="500" x="620" y="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="f_serial_start_tx" name="f_serial_start_tx">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="f_serial_start_tx_0" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="START&lt;div&gt;f_serial_start_tx (largo)" vertex="1">
+          <mxGeometry height="60" width="260" x="300" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="f_serial_start_tx_1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="Copiar G_COMM_BUFFER_ISR&lt;div&gt;a G_COMM_LAST_FRAME&lt;div&gt;G_COMM_LAST_LENGTH = largo" vertex="1">
+          <mxGeometry height="80" width="260" x="300" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="f_serial_start_tx_2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="G_COMM_LENGTH_ISR = largo&lt;div&gt;G_COMM_INDEX_ISR = 0&lt;div&gt;G_COMM_STATE_ISR = COMM_ON_TX" vertex="1">
+          <mxGeometry height="80" width="260" x="300" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="f_serial_start_tx_4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="M_ENABLE_EMPTY_DATA_INT&lt;div&gt;desde aca la ISR de registro vacio&lt;div&gt;saca los bytes sola" vertex="1">
+          <mxGeometry height="80" width="260" x="300" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="f_serial_start_tx_5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="RETURN" vertex="1">
+          <mxGeometry height="50" width="260" x="300" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="f_serial_start_tx_e0" edge="1" parent="1" source="f_serial_start_tx_0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="f_serial_start_tx_1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f_serial_start_tx_e1" edge="1" parent="1" source="f_serial_start_tx_1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="f_serial_start_tx_2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f_serial_start_tx_e2" edge="1" parent="1" source="f_serial_start_tx_2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="f_serial_start_tx_4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f_serial_start_tx_e4" edge="1" parent="1" source="f_serial_start_tx_4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="f_serial_start_tx_5" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f_serial_start_tx_nota" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=12;spacing=8;fillColor=#f5f5f5;strokeColor=#999999;whiteSpace=wrap;" value="&lt;b&gt;f_serial_start_tx (serial.c)&lt;/b&gt; - lo comun a todo envio. La usan f_serial_send_ack y f_serial_send.&lt;div&gt;&lt;div&gt;&lt;b&gt;Copia a G_COMM_LAST_FRAME:&lt;/b&gt; la respuesta que llega pisa el buffer. Ante un NAK se recarga esta copia y se retransmite identico.&lt;div&gt;&lt;div&gt;&lt;b&gt;Orden:&lt;/b&gt; primero el estado; al final se habilita la interrupcion, que es la que empieza a sacar bytes. G_COMM_LAST_FRAME y G_COMM_LAST_LENGTH solo los usa el lazo: sin _ISR." vertex="1">
+          <mxGeometry height="260" width="500" x="620" y="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="f_serial_send_nak" name="f_serial_send_nak">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sn_s" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="START&lt;div&gt;f_serial_send_nak" vertex="1">
+          <mxGeometry height="60" width="260" x="300" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="sn_c" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="Copiar NAK_FRAME (flash)&lt;div&gt;a G_COMM_BUFFER_ISR (7 bytes)" vertex="1">
+          <mxGeometry height="70" width="260" x="300" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="sn_t" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="f_serial_start_tx (7)" vertex="1">
+          <mxGeometry height="60" width="260" x="300" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="sn_e" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="RETURN" vertex="1">
+          <mxGeometry height="50" width="260" x="300" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="sn_e1" edge="1" parent="1" source="sn_s" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="sn_c" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sn_e2" edge="1" parent="1" source="sn_c" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="sn_t" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sn_e3" edge="1" parent="1" source="sn_t" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="sn_e" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sn_nota" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=12;spacing=8;fillColor=#f5f5f5;strokeColor=#999999;whiteSpace=wrap;" value="&lt;b&gt;f_serial_send_nak (serial.c)&lt;/b&gt; - manda el NAK: el frame llego danado (CHKSUM mal).&lt;div&gt;&lt;div&gt;Igual que f_serial_send_ack. NAK_FRAME es fijo y vive en la flash: FE FE 03 00 03 FF FF (START, CMD NAK, LONGITUD 0, CHKSUM, END)." vertex="1">
+          <mxGeometry height="180" width="500" x="620" y="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="f_serial_send_err" name="f_serial_send_err">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="500" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="se_s" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="START&lt;div&gt;f_serial_send_err (res)" vertex="1">
+          <mxGeometry height="60" width="280" x="300" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="se_txt" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Copiar ERR_TEXT [res - RES_ERR_SYNTAX] (flash)&lt;div&gt;a text (local, 7 bytes), n = largo del texto" vertex="1">
+          <mxGeometry height="70" width="340" x="270" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="se_t" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="f_serial_send (CMD_ERR, text, n)" vertex="1">
+          <mxGeometry height="60" width="280" x="300" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="se_e" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="RETURN" vertex="1">
+          <mxGeometry height="50" width="280" x="300" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="se_e1" edge="1" parent="1" source="se_s" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="se_txt" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se_e2" edge="1" parent="1" source="se_txt" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="se_t" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se_e3" edge="1" parent="1" source="se_t" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="se_e" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se_nota" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=12;spacing=8;fillColor=#f5f5f5;strokeColor=#999999;whiteSpace=wrap;" value="&lt;b&gt;f_serial_send_err (serial.c)&lt;/b&gt; - manda ERR con el motivo en texto.&lt;div&gt;&lt;div&gt;&lt;b&gt;Modificada:&lt;/b&gt; ahora el frame lo arma f_serial_send. Aca solo se trae el motivo de la flash.&lt;div&gt;&lt;div&gt;&lt;b&gt;ERR_TEXT&lt;/b&gt; (flash), en el orden de los RES_ERR_*: SYNTAX, NAME, RANGE, STATE, CMD.&lt;div&gt;&lt;div&gt;ERR es terminal: f_serial_send no deja al micro esperando respuesta." vertex="1">
+          <mxGeometry height="240" width="460" x="660" y="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="f_serial_send" name="f_serial_send">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1450" pageHeight="800" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sd_s" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="START&lt;div&gt;f_serial_send (cmd, data, length)" vertex="1">
+          <mxGeometry height="60" width="300" x="300" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_h" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="G_COMM_BUFFER_ISR [0] = [1] = 0xFE (START)&lt;div&gt;[2] = cmd, [3] = length" vertex="1">
+          <mxGeometry height="70" width="320" x="290" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_dat" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="Copiar data [0 .. length - 1]&lt;div&gt;a G_COMM_BUFFER_ISR [4..]" vertex="1">
+          <mxGeometry height="70" width="320" x="290" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_chk" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="[4 + length] = XOR de [2] a [3 + length]&lt;div&gt;[5 + length] = [6 + length] = 0xFF (END)" vertex="1">
+          <mxGeometry height="70" width="320" x="290" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_dt" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="cmd es OK,&lt;div&gt;ERR o NAK?" vertex="1">
+          <mxGeometry height="100" width="200" x="350" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_w" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="G_COMM_WAITING = 1&lt;div&gt;G_COMM_RETRIES = 0&lt;div&gt;G_COMM_TX_T0 = f_get_ms ()" vertex="1">
+          <mxGeometry height="80" width="240" x="640" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_t" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="f_serial_start_tx (length + 7)" vertex="1">
+          <mxGeometry height="60" width="300" x="300" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_e" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="RETURN" vertex="1">
+          <mxGeometry height="50" width="300" x="300" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_e1" edge="1" parent="1" source="sd_s" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="sd_h" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_e2" edge="1" parent="1" source="sd_h" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="sd_dat" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_e3" edge="1" parent="1" source="sd_dat" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="sd_chk" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_e4" edge="1" parent="1" source="sd_chk" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="sd_dt" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_e5" edge="1" parent="1" source="sd_dt" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="sd_w" value="NO">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_e6" edge="1" parent="1" source="sd_dt" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="sd_t" value="SI">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_e7" edge="1" parent="1" source="sd_w" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" target="sd_t" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="760" y="630" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sd_e8" edge="1" parent="1" source="sd_t" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="sd_e" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sd_nota" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=12;spacing=8;fillColor=#f5f5f5;strokeColor=#999999;whiteSpace=wrap;" value="&lt;b&gt;f_serial_send (serial.c)&lt;/b&gt; - arma el frame entero y lo transmite.&lt;div&gt;&lt;div&gt;&lt;b&gt;En TX el buffer es el frame entero&lt;/b&gt;, con START: [0..1] START, [2] CMD, [3] LONGITUD, [4..] DATOS, CHKSUM, END.&lt;div&gt;&lt;div&gt;&lt;b&gt;data&lt;/b&gt; esta en RAM (ej. el texto de TLM, armado en una variable local).&lt;div&gt;&lt;div&gt;&lt;b&gt;Espera de respuesta:&lt;/b&gt; si el CMD no es terminal, el micro queda esperando (G_COMM_WAITING). La vigila f_serial_wait_for.&lt;div&gt;&lt;div&gt;&lt;b&gt;Quien llama&lt;/b&gt; tiene que verificar antes que la linea este libre (COMM_IDLE).&lt;div&gt;&lt;div&gt;&lt;b&gt;Globales nuevas&lt;/b&gt; (solo el lazo, sin _ISR): G_COMM_WAITING (uint8), G_COMM_RETRIES (uint8), G_COMM_TX_T0 (uint32)." vertex="1">
+          <mxGeometry height="400" width="440" x="940" y="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="f_serial_rx_timeout" name="f_serial_rx_timeout">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1450" pageHeight="760" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="rt_s" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="START&lt;div&gt;f_serial_rx_timeout" vertex="1">
+          <mxGeometry height="60" width="260" x="300" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rt_ab" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="ATOMIC_BLOCK&lt;div&gt;(corta las interrupciones)" vertex="1">
+          <mxGeometry height="60" width="260" x="300" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="rt_d1" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="G_COMM_STATE_ISR ==&lt;div&gt;COMM_ON_RX o COMM_ON_FRAME?" vertex="1">
+          <mxGeometry height="120" width="320" x="270" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="rt_d2" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="G_MS_TICKS_ISR -&lt;div&gt;G_COMM_RX_STAMP_ISR&lt;div&gt;&gt;= COMM_BYTE_TIMEOUT?" vertex="1">
+          <mxGeometry height="130" width="320" x="270" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="rt_idle" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="G_COMM_STATE_ISR = COMM_IDLE&lt;div&gt;se descarta lo recibido" vertex="1">
+          <mxGeometry height="60" width="260" x="650" y="425" as="geometry" />
+        </mxCell>
+        <mxCell id="rt_fin" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="fin del ATOMIC_BLOCK" vertex="1">
+          <mxGeometry height="50" width="260" x="300" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="rt_e" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="RETURN" vertex="1">
+          <mxGeometry height="50" width="260" x="300" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="rt_e1" edge="1" parent="1" source="rt_s" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="rt_ab" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rt_e2" edge="1" parent="1" source="rt_ab" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="rt_d1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rt_e3" edge="1" parent="1" source="rt_d1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="rt_d2" value="SI">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rt_e4" edge="1" parent="1" source="rt_d1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;entryX=0;entryY=0.5;" target="rt_fin" value="NO">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="220" y="280" />
+              <mxPoint x="220" y="595" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rt_e5" edge="1" parent="1" source="rt_d2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="rt_idle" value="SI">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rt_e6" edge="1" parent="1" source="rt_d2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="rt_fin" value="NO">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rt_e7" edge="1" parent="1" source="rt_idle" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" target="rt_fin" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="780" y="595" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rt_e8" edge="1" parent="1" source="rt_fin" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="rt_e" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rt_nota" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=12;spacing=8;fillColor=#f5f5f5;strokeColor=#999999;whiteSpace=wrap;" value="&lt;b&gt;f_serial_rx_timeout (serial.c)&lt;/b&gt; - la llama el lazo en cada vuelta, con el jumper de DEBUG.&lt;div&gt;&lt;div&gt;Si un frame quedo a medias y pasaron COMM_BYTE_TIMEOUT (20 ms) sin bytes, descarta lo recibido. A 38400 los bytes llegan cada 0,26 ms: 20 ms de silencio es un frame cortado.&lt;div&gt;&lt;div&gt;&lt;b&gt;Por que ATOMIC_BLOCK:&lt;/b&gt; el semaforo lo escribe tambien ISR_rx, y los dos ms son uint32. Con las interrupciones cortadas se leen enteros y nadie cambia el estado en el medio. Dura unos pocos us.&lt;div&gt;&lt;div&gt;&lt;b&gt;Por que no f_get_ms:&lt;/b&gt; adentro del ATOMIC_BLOCK G_MS_TICKS_ISR ya se lee entero. f_get_ms sigue en espera.&lt;div&gt;&lt;div&gt;&lt;b&gt;Definicion nueva para main.h:&lt;/b&gt; COMM_BYTE_TIMEOUT = 20 (ms).&lt;div&gt;&lt;b&gt;Global nueva:&lt;/b&gt; G_COMM_RX_STAMP_ISR (volatile uint32_t, serial.c): ms del ultimo byte recibido, la escribe ISR_rx." vertex="1">
+          <mxGeometry height="420" width="460" x="960" y="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="f_serial_get_command" name="f_serial_get_command">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="gc_s" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="START&lt;div&gt;f_serial_get_command" vertex="1">
+          <mxGeometry height="60" width="260" x="300" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="gc_len" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="length = G_COMM_BUFFER_ISR [1]&lt;div&gt;chk = XOR de G_COMM_BUFFER_ISR [0]&lt;div&gt;a [length + 1]" vertex="1">
+          <mxGeometry height="80" width="260" x="300" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="gc_d" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="chk == G_COMM_BUFFER_ISR&lt;div&gt;[length + 2]?" vertex="1">
+          <mxGeometry height="120" width="280" x="290" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="gc_nak" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="f_serial_send_nak&lt;div&gt;llego danado" vertex="1">
+          <mxGeometry height="60" width="220" x="620" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="gc_r0" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="RETURN 0" vertex="1">
+          <mxGeometry height="50" width="220" x="620" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="gc_rc" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="RETURN G_COMM_BUFFER_ISR [0]&lt;div&gt;(el CMD)" vertex="1">
+          <mxGeometry height="60" width="260" x="300" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="gc_e1" edge="1" parent="1" source="gc_s" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="gc_len" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="gc_e2" edge="1" parent="1" source="gc_len" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="gc_d" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="gc_e3" edge="1" parent="1" source="gc_d" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="gc_nak" value="NO">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="gc_e4" edge="1" parent="1" source="gc_nak" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="gc_r0" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="gc_e5" edge="1" parent="1" source="gc_d" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="gc_rc" value="SI">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="gc_nota" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=12;spacing=8;fillColor=#f5f5f5;strokeColor=#999999;whiteSpace=wrap;" value="&lt;b&gt;f_serial_get_command (serial.c)&lt;/b&gt; - la llama el lazo cuando G_COMM_STATE_ISR == COMM_READY.&lt;div&gt;&lt;div&gt;En RX el buffer arranca en el CMD (el START no se guarda): [0] CMD, [1] LONGITUD, [2..] DATOS, [length + 2] CHKSUM.&lt;div&gt;&lt;div&gt;CHKSUM mal: responde NAK y devuelve 0. El 0 no es ningun CMD: el lazo no hace nada mas.&lt;div&gt;&lt;div&gt;CHKSUM bien: devuelve el CMD. Los DATOS quedan en el buffer para f_serial_process_cmd." vertex="1">
+          <mxGeometry height="300" width="420" x="900" y="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="f_serial_process_cmd" name="f_serial_process_cmd">
+    <mxGraphModel dx="1768" dy="1111" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1450" pageHeight="1150" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="pc_s" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="START&lt;div&gt;f_serial_process_cmd (cmd)" vertex="1">
+          <mxGeometry height="60" width="260" x="300" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="pc_dw" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="cmd == CMD_OK?" vertex="1">
+          <mxGeometry height="90" width="200" x="330" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="pc_w" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="G_COMM_WAITING = 0&lt;div&gt;(si hay GETALL, sigue en f_cmd_ok)" vertex="1">
+          <mxGeometry height="60" width="220" x="620" y="125" as="geometry" />
+        </mxCell>
+        <mxCell id="pc_dn" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="cmd !=&lt;div&gt;CMD_NAK?" vertex="1">
+          <mxGeometry height="80" width="160" x="80" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="pc_sw" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="f_serial_stop_wait&lt;div&gt;la PC contesto otra cosa" vertex="1">
+          <mxGeometry height="60" width="200" x="60" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="pc_e90" edge="1" parent="1" source="pc_dn" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="pc_sw" value="SI">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pc_e91" edge="1" parent="1" source="pc_sw" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="pc_d1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pc_e92" edge="1" parent="1" source="pc_dn" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.25;" target="pc_d1" value="NO">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="280" y="160" />
+              <mxPoint x="280" y="267" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pc_d1" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="cmd == 0 o&lt;div&gt;cmd &gt; CMD_LAST?" vertex="1">
+          <mxGeometry height="110" width="240" x="310" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="pc_ecmd" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="res = RES_ERR_CMD" vertex="1">
+          <mxGeometry height="50" width="200" x="620" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="pc_row" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="Leer la fila CMD_TABLE [cmd - 1]&lt;div&gt;de la flash (pgm_read_word)" vertex="1">
+          <mxGeometry height="70" width="260" x="300" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="pc_st" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#f5f5f5;" value="Estado permitido? (bit G_STATE de la mascara)&lt;div&gt;no -&gt; res = RES_ERR_STATE" vertex="1">
+          <mxGeometry height="66" width="240" x="620" y="392" as="geometry" />
+        </mxCell>
+        <mxCell id="pc_call" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="res = funcion de la fila&lt;div&gt;(&amp;G_COMM_BUFFER_ISR [2], G_COMM_BUFFER_ISR [1])" vertex="1">
+          <mxGeometry height="70" width="320" x="270" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="pc_d2" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="res == RES_OK?" vertex="1">
+          <mxGeometry height="100" width="200" x="330" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="pc_ack" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="f_serial_send_ack" vertex="1">
+          <mxGeometry height="60" width="200" x="620" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="pc_d3" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="res == RES_NONE?" vertex="1">
+          <mxGeometry height="100" width="200" x="330" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="pc_err" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="f_serial_send_err (res)" vertex="1">
+          <mxGeometry height="60" width="200" x="620" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="pc_d4" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="G_COMM_STATE_ISR ==&lt;div&gt;COMM_READY?" vertex="1">
+          <mxGeometry height="110" width="240" x="310" y="910" as="geometry" />
+        </mxCell>
+        <mxCell id="pc_idle" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="G_COMM_STATE_ISR = COMM_IDLE&lt;div&gt;libera la recepcion" vertex="1">
+          <mxGeometry height="60" width="240" x="620" y="935" as="geometry" />
+        </mxCell>
+        <mxCell id="pc_e" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="RETURN" vertex="1">
+          <mxGeometry height="50" width="200" x="330" y="1070" as="geometry" />
+        </mxCell>
+        <mxCell id="pc_e1" edge="1" parent="1" source="pc_s" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="pc_dw" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pc_e2" edge="1" parent="1" source="pc_dw" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="pc_w" value="SI">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pc_e3" edge="1" parent="1" source="pc_dw" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="pc_dn" value="NO">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pc_e4" edge="1" parent="1" source="pc_w" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="pc_d1" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="730" y="220" />
+              <mxPoint x="430" y="220" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pc_e5" edge="1" parent="1" source="pc_d1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="pc_ecmd" value="SI">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pc_e6" edge="1" parent="1" source="pc_d1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="pc_row" value="NO">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pc_e7" edge="1" parent="1" source="pc_row" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="pc_call" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pc_e8" edge="1" parent="1" source="pc_call" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="pc_d2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pc_e9" edge="1" parent="1" source="pc_ecmd" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="pc_d2" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="900" y="295" />
+              <mxPoint x="900" y="590" />
+              <mxPoint x="430" y="590" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pc_e10" edge="1" parent="1" source="pc_d2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="pc_ack" value="SI">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pc_e11" edge="1" parent="1" source="pc_d2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="pc_d3" value="NO">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pc_e12" edge="1" parent="1" source="pc_d3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="pc_err" value="NO">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pc_e13" edge="1" parent="1" source="pc_d3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="pc_d4" value="SI">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pc_e14" edge="1" parent="1" source="pc_ack" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" target="pc_d4" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="880" y="670" />
+              <mxPoint x="880" y="880" />
+              <mxPoint x="430" y="880" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pc_e15" edge="1" parent="1" source="pc_err" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" target="pc_d4" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="880" y="810" />
+              <mxPoint x="880" y="880" />
+              <mxPoint x="430" y="880" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pc_e16" edge="1" parent="1" source="pc_d4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="pc_idle" value="SI">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pc_e17" edge="1" parent="1" source="pc_d4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="pc_e" value="NO">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pc_e18" edge="1" parent="1" source="pc_idle" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" target="pc_e" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="740" y="1095" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pc_nota" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=12;spacing=8;fillColor=#f5f5f5;strokeColor=#999999;whiteSpace=wrap;" value="&lt;b&gt;f_serial_process_cmd (serial.c)&lt;/b&gt; - despacha el CMD con la tabla de punteros a funcion CMD_TABLE (flash). El CMD es el indice: fila cmd - 1, sin buscar.&lt;div&gt;&lt;div&gt;&lt;b&gt;Agregado (en amarillo):&lt;/b&gt; todo lo que llega es la respuesta a lo que mando el micro y termina la espera. Salvo el NAK: f_cmd_nak retransmite y sigue esperando.&lt;div&gt;&lt;div&gt;&lt;b&gt;Fila:&lt;/b&gt; CMD, mascara de estados, puntero a la funcion. Todas las f_cmd_* tienen la misma firma: uint8_t f_cmd_xxx (uint8_t *data, uint8_t length).&lt;div&gt;&lt;div&gt;&lt;b&gt;Respuesta segun res:&lt;/b&gt; RES_OK -&gt; OK; RES_NONE -&gt; nada (terminales, o la funcion ya respondio); RES_ERR_* -&gt; ERR con el motivo.&lt;div&gt;&lt;div&gt;&lt;b&gt;Al final:&lt;/b&gt; si nadie transmitio, el semaforo sigue en COMM_READY y se libera a COMM_IDLE. Si se transmitio, ya esta en COMM_ON_TX y lo libera ISR_tx_done.&lt;div&gt;&lt;div&gt;&lt;b&gt;En espera (punteado):&lt;/b&gt; el control de estado. La columna de la tabla ya esta; el control entra con G_STATE." vertex="1">
+          <mxGeometry height="500" width="440" x="960" y="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="f_serial_wait_for" name="f_serial_wait_for">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="500" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="wf_s" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="START&lt;div&gt;f_serial_wait_for" vertex="1">
+          <mxGeometry height="60" width="260" x="300" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="wf_d" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="G_COMM_WAITING y&lt;div&gt;f_get_ms () - G_COMM_TX_T0&lt;div&gt;&gt;= COMM_ANSWER_TIMEOUT?" vertex="1">
+          <mxGeometry height="140" width="340" x="260" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="wf_w" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="f_serial_stop_wait&lt;div&gt;no hay PC: se sigue" vertex="1">
+          <mxGeometry height="60" width="220" x="660" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="wf_e" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="RETURN" vertex="1">
+          <mxGeometry height="50" width="260" x="300" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="wf_e1" edge="1" parent="1" source="wf_s" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="wf_d" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wf_e2" edge="1" parent="1" source="wf_d" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="wf_w" value="SI">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wf_e3" edge="1" parent="1" source="wf_d" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="wf_e" value="NO">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wf_e4" edge="1" parent="1" source="wf_w" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" target="wf_e" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="770" y="335" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="wf_nota" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=12;spacing=8;fillColor=#f5f5f5;strokeColor=#999999;whiteSpace=wrap;" value="&lt;b&gt;f_serial_wait_for (serial.c)&lt;/b&gt; - la llama el lazo en cada vuelta, con el jumper de DEBUG. &lt;b&gt;No bloquea&lt;/b&gt;: solo vigila el plazo.&lt;div&gt;&lt;div&gt;La respuesta en si la atiende el lazo como cualquier frame (f_serial_get_command y f_serial_process_cmd), y ahi termina la espera.&lt;div&gt;&lt;div&gt;Si pasan COMM_ANSWER_TIMEOUT (200 ms) sin respuesta, el micro asume que no hay PC y sigue.&lt;div&gt;&lt;div&gt;&lt;b&gt;Definicion nueva para main.h:&lt;/b&gt; COMM_ANSWER_TIMEOUT = 200 (ms)." vertex="1">
+          <mxGeometry height="280" width="440" x="920" y="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="f_serial_stop_wait" name="f_serial_stop_wait">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sw_s" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="START&lt;div&gt;f_serial_stop_wait" vertex="1">
+          <mxGeometry height="60" width="300" x="300" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="sw_w" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="G_COMM_WAITING = 0&lt;div&gt;G_GETALL_INDEX = GETALL_OFF" vertex="1">
+          <mxGeometry height="60" width="300" x="300" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="sw_e1" edge="1" parent="1" source="sw_s" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="sw_w" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sw_e" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="RETURN" vertex="1">
+          <mxGeometry height="50" width="300" x="300" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="sw_e2" edge="1" parent="1" source="sw_w" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="sw_e" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sw_nota" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=12;spacing=8;fillColor=#f5f5f5;strokeColor=#999999;whiteSpace=wrap;" value="&lt;b&gt;f_serial_stop_wait (serial.c)&lt;/b&gt; - termina la espera de respuesta y corta un GETALL en curso.&lt;div&gt;&lt;div&gt;La usan f_serial_wait_for (sin respuesta), f_cmd_nak (sin mas reintentos) y f_serial_process_cmd (la PC contesto algo que no es OK ni NAK).&lt;div&gt;&lt;div&gt;Con OK no se usa: el OK solo baja G_COMM_WAITING, porque puede seguir el GETALL." vertex="1">
+          <mxGeometry height="220" width="440" x="700" y="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="f_serial_telemetry" name="f_serial_telemetry">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1550" pageHeight="1260" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="hb_s" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="START&lt;div&gt;f_serial_telemetry&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="300" x="300" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="hb_d1" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="G_COMM_WAITING o&lt;div&gt;G_COMM_STATE_ISR != COMM_IDLE?&lt;/div&gt;" vertex="1">
+          <mxGeometry height="120" width="340" x="280" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="hb_dflt" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="G_FAULT_FLT_NEW?" vertex="1">
+          <mxGeometry height="100" width="220" x="340" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="hb_flt" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="G_FAULT_FLT_NEW = 0&lt;div&gt;text = G_FAULT_CODE , ms // numeros: f_format_fixed / ultoa&lt;/div&gt;&lt;div&gt;f_serial_send (CMD_FLT, text, largo)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="320" x="640" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="hb_dp" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="G_HALL_PERIOD_NEW?" vertex="1">
+          <mxGeometry height="100" width="220" x="340" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="hb_pt" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="G_HALL_PERIOD_NEW = 0&lt;div&gt;period = 1&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="280" x="640" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="hb_d2" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="f_get_ms () - G_HEARTBEAT_T0&lt;div&gt;&gt;= HEARTBEAT_TIME?&lt;/div&gt;" vertex="1">
+          <mxGeometry height="120" width="320" x="290" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="hb_txt" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="period = 0 // latido" vertex="1">
+          <mxGeometry height="50" width="300" x="300" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="hb_t0" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="G_HEARTBEAT_T0 = f_get_ms () // un TLM con periodo tambien cuenta como latido" vertex="1">
+          <mxGeometry height="60" width="380" x="260" y="810" as="geometry" />
+        </mxCell>
+        <mxCell id="hb_tx" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="text = campos separados por coma:&lt;div&gt;1 ms ; 2 G_STATE ; 3 G_SPEED_NOW&lt;/div&gt;&lt;div&gt;4 G_HALL_MAGNET* ; 5 G_HALL_PERIOD* ; 6 G_HALL_SEGMENT*&lt;/div&gt;&lt;div&gt;7 G_PWM_DUTY (8.8) ; 8 G_CTRL_MEASURE* ; 9 G_FP_STATE&lt;/div&gt;&lt;div&gt;10 G_OVER_ALERT&lt;/div&gt;&lt;div&gt;* solo si period; en el latido van vacios&lt;/div&gt;&lt;div&gt;numeros: f_format_fixed&lt;/div&gt;" vertex="1">
+          <mxGeometry height="170" width="440" x="230" y="910" as="geometry" />
+        </mxCell>
+        <mxCell id="hb_snd" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="f_serial_send (CMD_TLM, text, largo)" vertex="1">
+          <mxGeometry height="50" width="300" x="300" y="1120" as="geometry" />
+        </mxCell>
+        <mxCell id="hb_e" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="RETURN" vertex="1">
+          <mxGeometry height="50" width="300" x="300" y="1200" as="geometry" />
+        </mxCell>
+        <mxCell id="hb_nota" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=14;spacing=8;fillColor=#f5f5f5;strokeColor=#999999;whiteSpace=wrap;" value="&lt;b&gt;f_serial_telemetry (serial.c)&lt;/b&gt; - Manda el FLT si lo pidio una falla; si no, el TLM con periodo cuando hay una vuelta nueva del hall, y si no, el latido cada HEARTBEAT_TIME.&lt;div&gt;&lt;b&gt;No manda&lt;/b&gt; si espera respuesta o la linea esta ocupada: lo pendiente sale en la vuelta siguiente. Si llega otro periodo antes, se pisa.&lt;/div&gt;&lt;div&gt;&lt;b&gt;Modificada (2026-10-20):&lt;/b&gt; vuelven los campos del hall: 4 iman, 5 vuelta en us, 6 tramo desde el iman anterior en us. text de 48 bytes.&lt;/div&gt;&lt;div&gt;&lt;b&gt;Sin recepcion&lt;/b&gt; todavia, cada TLM espera el OK hasta 200 ms: a 45 (un iman cada ~170 ms) se saltean algunos periodos.&lt;/div&gt;&lt;div&gt;&lt;b&gt;Modificada (2026-10-20, en amarillo):&lt;/b&gt; campo 7, el duty que esta saliendo en 8.8 (el monitor lo muestra / 256), tambien en el latido.&lt;/div&gt;&lt;div&gt;&lt;b&gt;Cierre etapa B:&lt;/b&gt; campo 8, la vuelta que usa el PI (us, iman a iman; el monitor la muestra como RPM_IMAN); campo 9, el estado de la huella (0 sin, 1 calibrando, 2 identificando, 3 ok). text de 56 bytes.&lt;/div&gt;&lt;div&gt;&lt;b&gt;Fallas (2026-10-20):&lt;/b&gt; el FLT manda el codigo como numero (1 a 5, los parpadeos de LERR); el monitor lo traduce.&lt;/div&gt;&lt;div&gt;&lt;b&gt;Fallas:&lt;/b&gt; campo 10, la alerta de sobrevelocidad (el monitor muestra ALERTA=SOBREVELOCIDAD).&lt;/div&gt;" vertex="1">
+          <mxGeometry height="360" width="500" x="1000" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="f_serial_telemetry_e1" edge="1" parent="1" source="hb_s" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="hb_d1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f_serial_telemetry_e2" edge="1" parent="1" source="hb_d1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="hb_dflt" value="NO">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f_serial_telemetry_e3" edge="1" parent="1" source="hb_d1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;entryX=0;entryY=0.5;" target="hb_e" value="SI">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="200" y="180" />
+              <mxPoint x="200" y="1225" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f_serial_telemetry_e4" edge="1" parent="1" source="hb_dflt" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="hb_flt" value="SI">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f_serial_telemetry_e5" edge="1" parent="1" source="hb_dflt" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="hb_dp" value="NO">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f_serial_telemetry_e6" edge="1" parent="1" source="hb_flt" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" target="hb_e" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1000" y="330" />
+              <mxPoint x="1000" y="1225" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f_serial_telemetry_e7" edge="1" parent="1" source="hb_dp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="hb_pt" value="SI">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f_serial_telemetry_e8" edge="1" parent="1" source="hb_dp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="hb_d2" value="NO">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f_serial_telemetry_e9" edge="1" parent="1" source="hb_pt" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" target="hb_t0" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="780" y="840" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f_serial_telemetry_e10" edge="1" parent="1" source="hb_d2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="hb_txt" value="SI">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f_serial_telemetry_e11" edge="1" parent="1" source="hb_d2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;entryX=0;entryY=0.3;" target="hb_e" value="NO">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="240" y="620" />
+              <mxPoint x="240" y="1215" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f_serial_telemetry_e12" edge="1" parent="1" source="hb_txt" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="hb_t0" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f_serial_telemetry_e13" edge="1" parent="1" source="hb_t0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="hb_tx" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f_serial_telemetry_e14" edge="1" parent="1" source="hb_tx" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="hb_snd" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f_serial_telemetry_e15" edge="1" parent="1" source="hb_snd" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="hb_e" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="f_cmd_esqueleto" name="f_cmd_esqueleto">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="fc_nota" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=12;spacing=8;fillColor=#f5f5f5;strokeColor=#999999;whiteSpace=wrap;" value="&lt;b&gt;f_cmd_* (serial.c) - ESQUELETO&lt;/b&gt;&lt;div&gt;&lt;div&gt;Una funcion por fila de CMD_TABLE. Firma: uint8_t f_cmd_xxx (uint8_t *data, uint8_t length). Devuelve RES_OK, RES_NONE o RES_ERR_*.&lt;div&gt;&lt;div&gt;En el esqueleto ninguna hace nada todavia; solo devuelven:&lt;div&gt;&lt;div&gt;f_cmd_err -&gt; RES_NONE (terminal: no se responde)&lt;div&gt;f_cmd_nak: desarrollada, tiene su hoja&lt;div&gt;f_cmd_invalid (TLM, ADC, FLT, PAR) -&gt; RES_ERR_CMD (solo los manda el micro)&lt;div&gt;f_cmd_run, f_cmd_speed, f_cmd_stop, f_cmd_reset -&gt; RES_OK&lt;div&gt;f_cmd_ok, f_cmd_set, f_cmd_getone, f_cmd_getall, f_cmd_defaults: desarrolladas, tienen su hoja&lt;div&gt;&lt;div&gt;Cada una tiene su propia hoja cuando se desarrolle." vertex="1">
+          <mxGeometry height="330" width="700" x="40" y="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="f_cmd_ok" name="f_cmd_ok">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="750" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="ck_s" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="START&lt;div&gt;f_cmd_ok (data, length)" vertex="1">
+          <mxGeometry height="60" width="300" x="300" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ck_d1" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="G_GETALL_INDEX !=&lt;div&gt;GETALL_OFF?" vertex="1">
+          <mxGeometry height="100" width="220" x="340" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="ck_inc" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="G_GETALL_INDEX++" vertex="1">
+          <mxGeometry height="50" width="300" x="300" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="ck_d2" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="G_GETALL_INDEX &lt;&lt;div&gt;PARAM_COUNT?" vertex="1">
+          <mxGeometry height="100" width="220" x="340" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="ck_off" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="G_GETALL_INDEX = GETALL_OFF&lt;div&gt;terminaron todos" vertex="1">
+          <mxGeometry height="60" width="260" x="660" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="ck_f" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="n = f_param_format (G_GETALL_INDEX, text)&lt;div&gt;f_serial_send (CMD_PAR, text, n)" vertex="1">
+          <mxGeometry height="70" width="340" x="280" y="510" as="geometry" />
+        </mxCell>
+        <mxCell id="ck_e" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="RETURN RES_NONE" vertex="1">
+          <mxGeometry height="50" width="300" x="300" y="630" as="geometry" />
+        </mxCell>
+        <mxCell id="ck_e1" edge="1" parent="1" source="ck_s" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="ck_d1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ck_e2" edge="1" parent="1" source="ck_d1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="ck_inc" value="SI">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ck_e3" edge="1" parent="1" source="ck_d1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;entryX=0;entryY=0.5;" target="ck_e" value="NO">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="250" y="170" />
+              <mxPoint x="250" y="655" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ck_e4" edge="1" parent="1" source="ck_inc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="ck_d2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ck_e5" edge="1" parent="1" source="ck_d2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="ck_f" value="SI">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ck_e6" edge="1" parent="1" source="ck_d2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="ck_off" value="NO">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ck_e7" edge="1" parent="1" source="ck_f" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="ck_e" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ck_e8" edge="1" parent="1" source="ck_off" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" target="ck_e" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="790" y="655" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ck_nota" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=12;spacing=8;fillColor=#f5f5f5;strokeColor=#999999;whiteSpace=wrap;" value="&lt;b&gt;f_cmd_ok (serial.c)&lt;/b&gt; - llego OK. Terminal: no se responde.&lt;div&gt;&lt;div&gt;&lt;b&gt;Desarrollada:&lt;/b&gt; si hay un GETALL en curso, el OK es la respuesta al PAR anterior: manda el siguiente." vertex="1">
+          <mxGeometry height="160" width="400" x="960" y="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="f_cmd_nak" name="f_cmd_nak">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="800" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="nk_s" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="START&lt;div&gt;f_cmd_nak (data, length)" vertex="1">
+          <mxGeometry height="60" width="260" x="300" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="nk_d1" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="G_COMM_WAITING?" vertex="1">
+          <mxGeometry height="90" width="200" x="330" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="nk_d2" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="G_COMM_RETRIES &lt;&lt;div&gt;COMM_RETRIES?" vertex="1">
+          <mxGeometry height="110" width="220" x="320" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="nk_drop" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="f_serial_stop_wait&lt;div&gt;se descarta el frame" vertex="1">
+          <mxGeometry height="60" width="220" x="620" y="285" as="geometry" />
+        </mxCell>
+        <mxCell id="nk_re" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="G_COMM_RETRIES++&lt;div&gt;Copiar G_COMM_LAST_FRAME&lt;div&gt;a G_COMM_BUFFER_ISR" vertex="1">
+          <mxGeometry height="80" width="260" x="300" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="nk_tx" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="f_serial_start_tx (G_COMM_LAST_LENGTH)&lt;div&gt;G_COMM_TX_T0 = f_get_ms ()" vertex="1">
+          <mxGeometry height="70" width="300" x="280" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="nk_e" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="RETURN RES_NONE" vertex="1">
+          <mxGeometry height="50" width="260" x="300" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="nk_e1" edge="1" parent="1" source="nk_s" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="nk_d1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nk_e2" edge="1" parent="1" source="nk_d1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="nk_d2" value="SI">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nk_e3" edge="1" parent="1" source="nk_d1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;entryX=0;entryY=0.5;" target="nk_e" value="NO">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="250" y="165" />
+              <mxPoint x="250" y="685" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nk_e4" edge="1" parent="1" source="nk_d2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="nk_drop" value="NO">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nk_e5" edge="1" parent="1" source="nk_d2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="nk_re" value="SI">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nk_e6" edge="1" parent="1" source="nk_drop" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" target="nk_e" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="730" y="685" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nk_e7" edge="1" parent="1" source="nk_re" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="nk_tx" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nk_e8" edge="1" parent="1" source="nk_tx" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="nk_e" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nk_nota" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=12;spacing=8;fillColor=#f5f5f5;strokeColor=#999999;whiteSpace=wrap;" value="&lt;b&gt;f_cmd_nak (serial.c)&lt;/b&gt; - llego NAK: lo ultimo que mando el micro llego danado.&lt;div&gt;&lt;div&gt;Si el micro esperaba respuesta, retransmite &lt;b&gt;identico&lt;/b&gt; el ultimo frame desde la copia G_COMM_LAST_FRAME (la respuesta ya piso el buffer), hasta COMM_RETRIES (3) veces. Despues lo descarta.&lt;div&gt;&lt;div&gt;Si no esperaba nada (el NAK vino por un OK o un ERR, que son terminales), no hace nada.&lt;div&gt;&lt;div&gt;Sigue esperando: f_serial_process_cmd no baja G_COMM_WAITING con un NAK.&lt;div&gt;&lt;div&gt;&lt;b&gt;Definicion nueva para main.h:&lt;/b&gt; COMM_RETRIES = 3.&lt;div&gt;&lt;b&gt;Despues:&lt;/b&gt; el contador lost_tx de la telemetria." vertex="1">
+          <mxGeometry height="360" width="440" x="900" y="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="f_cmd_getone" name="f_cmd_getone">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="cg_s" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="START&lt;div&gt;f_cmd_getone (data, length)" vertex="1">
+          <mxGeometry height="60" width="300" x="300" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="cg_i" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="index = f_param_find (data, length)" vertex="1">
+          <mxGeometry height="60" width="300" x="300" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="cg_d" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="index == PARAM_NONE?" vertex="1">
+          <mxGeometry height="90" width="220" x="340" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="cg_en" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="RETURN RES_ERR_NAME" vertex="1">
+          <mxGeometry height="50" width="240" x="660" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="cg_f" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="n = f_param_format (index, text)" vertex="1">
+          <mxGeometry height="60" width="300" x="300" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="cg_snd" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="f_serial_send (CMD_PAR, text, n)" vertex="1">
+          <mxGeometry height="60" width="300" x="300" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="cg_e" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="RETURN RES_NONE&lt;div&gt;ya respondio con el PAR" vertex="1">
+          <mxGeometry height="60" width="300" x="300" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="cg_e1" edge="1" parent="1" source="cg_s" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="cg_i" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cg_e2" edge="1" parent="1" source="cg_i" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="cg_d" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cg_e3" edge="1" parent="1" source="cg_d" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="cg_en" value="SI">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cg_e4" edge="1" parent="1" source="cg_d" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="cg_f" value="NO">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cg_e5" edge="1" parent="1" source="cg_f" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="cg_snd" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cg_e6" edge="1" parent="1" source="cg_snd" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="cg_e" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cg_nota" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=12;spacing=8;fillColor=#f5f5f5;strokeColor=#999999;whiteSpace=wrap;" value="&lt;b&gt;f_cmd_getone (serial.c)&lt;/b&gt; - GETONE nombre: responde PAR nombre,valor.&lt;div&gt;&lt;div&gt;PAR no es terminal: el micro queda esperando el OK de la PC.&lt;div&gt;&lt;div&gt;text: local, 24 bytes." vertex="1">
+          <mxGeometry height="160" width="400" x="960" y="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="f_cmd_getall" name="f_cmd_getall">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="ga_s" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="START&lt;div&gt;f_cmd_getall (data, length)" vertex="1">
+          <mxGeometry height="60" width="300" x="300" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ga_i" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="G_GETALL_INDEX = 0" vertex="1">
+          <mxGeometry height="50" width="300" x="300" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="ga_e1" edge="1" parent="1" source="ga_s" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="ga_i" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ga_f" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="n = f_param_format (0, text)" vertex="1">
+          <mxGeometry height="60" width="300" x="300" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="ga_e2" edge="1" parent="1" source="ga_i" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="ga_f" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ga_snd" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="f_serial_send (CMD_PAR, text, n)" vertex="1">
+          <mxGeometry height="60" width="300" x="300" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="ga_e3" edge="1" parent="1" source="ga_f" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="ga_snd" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ga_e" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="RETURN RES_NONE" vertex="1">
+          <mxGeometry height="50" width="300" x="300" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="ga_e4" edge="1" parent="1" source="ga_snd" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="ga_e" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ga_nota" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=12;spacing=8;fillColor=#f5f5f5;strokeColor=#999999;whiteSpace=wrap;" value="&lt;b&gt;f_cmd_getall (serial.c)&lt;/b&gt; - GETALL: manda el primer PAR. Cada OK de la PC dispara el siguiente (f_cmd_ok).&lt;div&gt;&lt;div&gt;&lt;b&gt;Global nueva:&lt;/b&gt; G_GETALL_INDEX (uint8, solo el lazo). GETALL_OFF (0xFF) = no hay GETALL en curso.&lt;div&gt;&lt;div&gt;&lt;b&gt;Se corta&lt;/b&gt; (f_serial_stop_wait) si la PC no responde, si se agotan los reintentos ante NAK, o si la PC contesta otra cosa que no es OK." vertex="1">
+          <mxGeometry height="260" width="440" x="700" y="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="f_cmd_set" name="f_cmd_set">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1450" pageHeight="1720" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="cs_s" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="START&lt;div&gt;f_cmd_set (data, length)" vertex="1">
+          <mxGeometry height="60" width="300" x="300" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="cs_d1" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="Hay una coma?" vertex="1">
+          <mxGeometry height="90" width="200" x="350" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="cs_i" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="index = f_param_find&lt;div&gt;(data, letras antes de la coma)" vertex="1">
+          <mxGeometry height="60" width="300" x="300" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="cs_d2" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="index == PARAM_NONE?" vertex="1">
+          <mxGeometry height="90" width="220" x="340" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="cs_p" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="res = f_param_parse (texto despues de la&lt;div&gt;coma, decimals de la fila, &amp;value)" vertex="1">
+          <mxGeometry height="60" width="340" x="280" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="cs_d3" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="res != RES_OK?" vertex="1">
+          <mxGeometry height="90" width="200" x="350" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="cs_d4" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="Fuera de rango?&lt;div&gt;(PF_CHOICE: ni min ni max)" vertex="1">
+          <mxGeometry height="110" width="260" x="320" y="710" as="geometry" />
+        </mxCell>
+        <mxCell id="cs_st" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#f5f5f5;" value="PF_STOP con el PWM andando -&gt; ERR,STATE&lt;div&gt;EN ESPERA: entra con G_STATE" vertex="1">
+          <mxGeometry height="60" width="320" x="290" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="cs_set" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="f_eeprom_set (index, value)" vertex="1">
+          <mxGeometry height="60" width="300" x="300" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="cs_ok" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="RETURN RES_OK" vertex="1">
+          <mxGeometry height="50" width="300" x="300" y="1580" as="geometry" />
+        </mxCell>
+        <mxCell id="cs_es" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="RETURN RES_ERR_SYNTAX" vertex="1">
+          <mxGeometry height="50" width="240" x="700" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="cs_en" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="RETURN RES_ERR_NAME" vertex="1">
+          <mxGeometry height="50" width="240" x="700" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="cs_es2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="RETURN RES_ERR_SYNTAX" vertex="1">
+          <mxGeometry height="50" width="240" x="700" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="cs_er" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="RETURN RES_ERR_RANGE" vertex="1">
+          <mxGeometry height="50" width="240" x="700" y="740" as="geometry" />
+        </mxCell>
+        <mxCell id="cs_e1" edge="1" parent="1" source="cs_s" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="cs_d1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cs_e2" edge="1" parent="1" source="cs_d1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="cs_i" value="SI">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cs_e3" edge="1" parent="1" source="cs_d1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="cs_es" value="NO">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cs_e4" edge="1" parent="1" source="cs_i" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="cs_d2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cs_e5" edge="1" parent="1" source="cs_d2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="cs_p" value="NO">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cs_e6" edge="1" parent="1" source="cs_d2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="cs_en" value="SI">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cs_e7" edge="1" parent="1" source="cs_p" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="cs_d3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cs_e8" edge="1" parent="1" source="cs_d3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="cs_d4" value="NO">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cs_e9" edge="1" parent="1" source="cs_d3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="cs_es2" value="SI">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cs_e10" edge="1" parent="1" source="cs_d4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="cs_st" value="NO">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cs_e11" edge="1" parent="1" source="cs_d4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="cs_er" value="SI">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cs_e12" edge="1" parent="1" source="cs_st" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="cs_set" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cs_e13" edge="1" parent="1" source="cs_set" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="cs_dm" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cs_nota" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=12;spacing=8;fillColor=#f5f5f5;strokeColor=#999999;whiteSpace=wrap;" value="&lt;b&gt;f_cmd_set (serial.c)&lt;/b&gt; - SET nombre,valor. Siempre uno solo. Lo graba en EEPROM.&lt;div&gt;&lt;div&gt;&lt;b&gt;Nunca se aplica a medias:&lt;/b&gt; todo se controla antes de tocar nada.&lt;div&gt;&lt;div&gt;&lt;b&gt;Rango:&lt;/b&gt; min y max de la fila. Con PF_CHOICE (START_SPD) solo valen los extremos, 33 o 45.&lt;div&gt;&lt;div&gt;Fuera de rango &lt;b&gt;se rechaza, no se recorta&lt;/b&gt;.&lt;div&gt;&lt;b&gt;Agregado (2026-10-20, en amarillo):&lt;/b&gt; si se cambia el duty de la velocidad actual, se aplica en el momento.&lt;/div&gt;&lt;div&gt;&lt;b&gt;Modificada (2026-10-20, etapa B):&lt;/b&gt; tambien al cambiar RPM33 / RPM45 de la velocidad actual se llama f_control_apply: cambia la vuelta objetivo del PI.&lt;/div&gt;&lt;div&gt;&lt;b&gt;Modificada (2026-10-20, cierre etapa B):&lt;/b&gt; MAGNETS pide calibrar la huella; DUTY33 / DUTY45 borra el duty de partida aprendido, asi vuelve el de la EEPROM.&lt;/div&gt;" vertex="1">
+          <mxGeometry height="260" width="420" x="1000" y="20" as="geometry" />
+        </mxCell>
+      <mxCell id="cs_d5" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="index de DUTY o RPM&lt;div&gt;de G_SPEED_NOW?&lt;/div&gt;" vertex="1"><mxGeometry height="160" width="440" x="230" y="1350" as="geometry" /></mxCell><mxCell id="cs_ap" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="f_control_apply // duty de partida y vuelta objetivo nuevos en el acto" vertex="1"><mxGeometry height="60" width="300" x="760" y="1400" as="geometry" /></mxCell><mxCell id="cs_e14" edge="1" parent="1" source="cs_d5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="cs_ok" value="NO"><mxGeometry relative="1" as="geometry" /></mxCell><mxCell id="cs_e15" edge="1" parent="1" source="cs_d5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="cs_ap" value="SI"><mxGeometry relative="1" as="geometry" /></mxCell><mxCell id="cs_e16" edge="1" parent="1" source="cs_ap" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" target="cs_ok" value=""><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="910" y="1605" /></Array></mxGeometry></mxCell><mxCell id="cs_dm" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="index == P_MAGNETS?" vertex="1"><mxGeometry height="100" width="220" x="340" y="1050" as="geometry" /></mxCell><mxCell id="cs_pk" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="f_control_calibrate // la huella vieja no vale" vertex="1"><mxGeometry height="50" width="360" x="650" y="1075" as="geometry" /></mxCell><mxCell id="cs_dd" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="index == P_DUTY33&lt;div&gt;o P_DUTY45?&lt;/div&gt;" vertex="1"><mxGeometry height="110" width="260" x="320" y="1190" as="geometry" /></mxCell><mxCell id="cs_bf" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="G_CTRL_FF [index - P_DUTY33] = 0 // vuelve el duty de la EEPROM" vertex="1"><mxGeometry height="50" width="440" x="650" y="1220" as="geometry" /></mxCell><mxCell id="cs_e17" edge="1" parent="1" source="cs_dm" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="cs_pk" value="SI"><mxGeometry relative="1" as="geometry" /></mxCell><mxCell id="cs_e18" edge="1" parent="1" source="cs_dm" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="cs_dd" value="NO"><mxGeometry relative="1" as="geometry" /></mxCell><mxCell id="cs_e19" edge="1" parent="1" source="cs_pk" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="cs_dd" value=""><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="830" y="1170" /><mxPoint x="450" y="1170" /></Array></mxGeometry></mxCell><mxCell id="cs_e20" edge="1" parent="1" source="cs_dd" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="cs_bf" value="SI"><mxGeometry relative="1" as="geometry" /></mxCell><mxCell id="cs_e21" edge="1" parent="1" source="cs_dd" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="cs_d5" value="NO"><mxGeometry relative="1" as="geometry" /></mxCell><mxCell id="cs_e22" edge="1" parent="1" source="cs_bf" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="cs_d5" value=""><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="870" y="1330" /><mxPoint x="450" y="1330" /></Array></mxGeometry></mxCell></root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="f_cmd_defaults" name="f_cmd_defaults">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="cd_s" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="START&lt;div&gt;f_cmd_defaults (data, length)" vertex="1">
+          <mxGeometry height="60" width="300" x="300" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="cd_d" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="f_eeprom_defaults" vertex="1">
+          <mxGeometry height="60" width="300" x="300" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="cd_e1" edge="1" parent="1" source="cd_s" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="cd_d" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cd_e" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="RETURN RES_OK" vertex="1">
+          <mxGeometry height="50" width="300" x="300" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="cd_e2" edge="1" parent="1" source="cd_d" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="cd_e" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cd_nota" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=12;spacing=8;fillColor=#f5f5f5;strokeColor=#999999;whiteSpace=wrap;" value="&lt;b&gt;f_cmd_defaults (serial.c)&lt;/b&gt; - DEFAULTS: vuelve a los valores de fabrica y los graba." vertex="1">
+          <mxGeometry height="100" width="400" x="700" y="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="f_cmd_cal" name="f_cmd_cal"><mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="330" math="0" shadow="0"><root><mxCell id="0" /><mxCell id="1" parent="0" /><mxCell id="ccal_s" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="START&lt;div&gt;f_cmd_cal (data, length)&lt;/div&gt;" vertex="1"><mxGeometry height="60" width="300" x="300" y="20" as="geometry" /></mxCell><mxCell id="ccal_p" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="f_control_calibrate" vertex="1"><mxGeometry height="60" width="300" x="300" y="120" as="geometry" /></mxCell><mxCell id="ccal_e" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="RETURN RES_OK" vertex="1"><mxGeometry height="50" width="300" x="300" y="220" as="geometry" /></mxCell><mxCell id="ccal_e1" edge="1" parent="1" source="ccal_s" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="ccal_p" value=""><mxGeometry relative="1" as="geometry" /></mxCell><mxCell id="ccal_e2" edge="1" parent="1" source="ccal_p" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="ccal_e" value=""><mxGeometry relative="1" as="geometry" /></mxCell><mxCell id="ccal_nota" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=14;spacing=8;fillColor=#f5f5f5;strokeColor=#999999;whiteSpace=wrap;" value="&lt;b&gt;f_cmd_cal (serial.c)&lt;/b&gt; - CAL (0x10): calibrar de nuevo la huella de los imanes, por ejemplo si se movio un iman. Se acepta en ST_STARTUP, ST_RUN y ST_STOP. La calibracion corre sola en ST_RUN; el TLM (campo 9) muestra en que esta. Nueva (2026-10-20, etapa B)." vertex="1"><mxGeometry height="160" width="420" x="700" y="20" as="geometry" /></mxCell></root></mxGraphModel></diagram><diagram id="f_cmd_run" name="f_cmd_run">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1250" pageHeight="410" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="cr_s" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="START&lt;div&gt;f_cmd_run (data, length)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="300" x="300" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="cr_b0" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="f_control_start" vertex="1">
+          <mxGeometry height="50" width="500" x="200" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="cr_b1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="devolver RES_OK" vertex="1">
+          <mxGeometry height="40" width="500" x="200" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="cr_e" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="RETURN" vertex="1">
+          <mxGeometry height="50" width="300" x="300" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="cr_e1" edge="1" parent="1" source="cr_s" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="cr_b0" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cr_e2" edge="1" parent="1" source="cr_b0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="cr_b1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cr_e3" edge="1" parent="1" source="cr_b1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="cr_e" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cr_nota" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=14;spacing=8;fillColor=#f5f5f5;strokeColor=#999999;whiteSpace=wrap;" value="&lt;b&gt;f_cmd_run (serial.c)&lt;/b&gt; - Era esqueleto. Atiende RUN (0x0B), solo en ST_STOP: hace lo mismo que el pulsador MARCHA/PARADA. El estado lo filtra f_serial_process_cmd (ERR,STATE)." vertex="1">
+          <mxGeometry height="260" width="440" x="760" y="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="f_cmd_stop" name="f_cmd_stop">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1250" pageHeight="410" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="cs_s" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="START&lt;div&gt;f_cmd_stop (data, length)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="300" x="300" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="cs_b0" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="f_control_standby" vertex="1">
+          <mxGeometry height="50" width="500" x="200" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="cs_b1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="devolver RES_OK" vertex="1">
+          <mxGeometry height="40" width="500" x="200" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="cs_e" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="RETURN" vertex="1">
+          <mxGeometry height="50" width="300" x="300" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="cs_e1" edge="1" parent="1" source="cs_s" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="cs_b0" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cs_e2" edge="1" parent="1" source="cs_b0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="cs_b1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cs_e3" edge="1" parent="1" source="cs_b1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="cs_e" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cs_nota" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=14;spacing=8;fillColor=#f5f5f5;strokeColor=#999999;whiteSpace=wrap;" value="&lt;b&gt;f_cmd_stop (serial.c)&lt;/b&gt; - Era esqueleto. Atiende STOP (0x0D), en ST_STARTUP y ST_RUN: hace lo mismo que el pulsador MARCHA/PARADA. El estado lo filtra f_serial_process_cmd (ERR,STATE)." vertex="1">
+          <mxGeometry height="260" width="440" x="760" y="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="f_cmd_speed" name="f_cmd_speed">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1450" pageHeight="620" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="cv_s" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="START&lt;div&gt;f_cmd_speed (data, length)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="340" x="280" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="cv_d1" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="DATOS == 33 o 45?" vertex="1">
+          <mxGeometry height="90" width="220" x="340" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="cv_err" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="devolver RES_ERR_SYNTAX" vertex="1">
+          <mxGeometry height="50" width="260" x="650" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="cv_d2" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="valor != M_SW_RPM_SPEED?" vertex="1">
+          <mxGeometry height="100" width="260" x="320" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="cv_go" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="devolver RES_ERR_STATE // el interruptor manda" vertex="1">
+          <mxGeometry height="50" width="280" x="660" y="275" as="geometry" />
+        </mxCell>
+        <mxCell id="cv_ok" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="devolver RES_OK" vertex="1">
+          <mxGeometry height="40" width="300" x="300" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="cv_e" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="RETURN" vertex="1">
+          <mxGeometry height="50" width="300" x="300" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="cv_e1" edge="1" parent="1" source="cv_s" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="cv_d1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cv_e2" edge="1" parent="1" source="cv_d1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="cv_err" value="NO">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cv_e3" edge="1" parent="1" source="cv_d1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="cv_d2" value="SI">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cv_e4" edge="1" parent="1" source="cv_err" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" target="cv_e" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="950" y="165" />
+              <mxPoint x="950" y="505" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cv_e5" edge="1" parent="1" source="cv_d2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="cv_go" value="SI">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cv_e6" edge="1" parent="1" source="cv_d2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="cv_ok" value="NO">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cv_e7" edge="1" parent="1" source="cv_go" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" target="cv_e" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="800" y="505" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cv_e8" edge="1" parent="1" source="cv_ok" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="cv_e" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cv_nota" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=14;spacing=8;fillColor=#f5f5f5;strokeColor=#999999;whiteSpace=wrap;" value="&lt;b&gt;f_cmd_speed (serial.c)&lt;/b&gt; - SPEED 33 o SPEED 45. Modificada (2026-10-21, en amarillo): el interruptor 33/45 manda siempre. Si la pedida es la del interruptor, OK sin hacer nada (f_control_switch ya la sostiene); si es la contraria, ERR,STATE." vertex="1">
+          <mxGeometry height="160" width="400" x="1000" y="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

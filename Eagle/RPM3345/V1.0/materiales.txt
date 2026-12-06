@@ -1,0 +1,132 @@
+Partlist
+
+Exported from RPM3345.sch at 18/10/2026 21:09:28
+
+EAGLE Version 5.11.0 Copyright (c) 1988-2010 CadSoft
+
+Part     Value           Device                Package      Library        Sheet
+
+AC                       M02                   02P          con-amp-quick  4
+AEN                      PINHD-1X2             1X02         pinhead        2
+AUDIO                    M02                   02P          con-amp-quick  2
+B1                       2KBB-R                2KBB-R       rectifier      4
+C1       100n            C-EU050-025X075       C050-025X075 rcl            3
+C3       1n              C-EU050-025X075       C050-025X075 rcl            4
+C4       100n            C-EU050-025X075       C050-025X075 rcl            4
+C5       100n            C-EU050-025X075       C050-025X075 rcl            1
+C6       1u              CPOL-EUE2,5-6E        E2,5-6E      rcl            2
+C7       100n            C-EU050-025X075       C050-025X075 rcl            1
+C8       22p             C-EU025-024X044       C025-024X044 rcl            1
+C9       22p             C-EU025-024X044       C025-024X044 rcl            1
+C10      100n            C-EU050-025X075       C050-025X075 rcl            1
+C11      100n            C-EU050-025X075       C050-025X075 rcl            1
+C12      1u              CPOL-EUE2.5-5         E2,5-5       rcl            1
+C13      33n             C-EU050-025X075       C050-025X075 rcl            2
+C14      33n             C-EU050-025X075       C050-025X075 rcl            2
+C15      1u              CPOL-EUE2-4           E2-4         rcl            2
+C16      1u              CPOL-EUE2-4           E2-4         rcl            2
+C17      1u              CPOL-EUE2-4           E2-4         rcl            2
+C18      1u              CPOL-EUE2-4           E2-4         rcl            2
+C19      100n            C-EU050-025X075       C050-025X075 rcl            2
+C20      3300u           CPOL-EUE7.5-16        E7,5-16      rcl            4
+C21      3300u           CPOL-EUE7.5-16        E7,5-16      rcl            4
+C22      3300u           CPOL-EUE7.5-16        E7,5-16      rcl            4
+C23      2200u           CPOL-EUE5-8.5         E5-8,5       rcl            4
+C24      100n            C-EU050-025X075       C050-025X075 rcl            4
+C25      100n            C-EU050-025X075       C050-025X075 rcl            4
+C26      100n            C-EU050-025X075       C050-025X075 rcl            4
+C27      100n            C-EU050-025X075       C050-025X075 rcl            4
+C28      100n            C-EU050-025X075       C050-025X075 rcl            4
+C29      100n            C-EU050-025X075       C050-025X075 rcl            4
+C30      100n            C-EU050-025X075       C050-025X075 rcl            4
+C31      100n            C-EU050-025X075       C050-025X075 rcl            4
+C32      1u              CPOL-EUE2.5-5         E2,5-5       rcl            1
+COMM                     M03                   03P          con-amp-quick  2
+D1       1N4004          1N4004                DO41-10      diode          3
+D2       1N5819          1N5333                C1702-15     diode          3
+D3       1N4148          1N4148                DO35-10      diode          3
+D4       1N4148          1N4148                DO35-10      diode          4
+D5       1N4148          1N4148                DO35-10      diode          2
+D6       1N4148          1N4148                DO35-10      diode          2
+D7       1N4148          1N4148                DO35-10      diode          1
+D8       1N4148          1N4148                DO35-10      diode          1
+D9                       DIODE-SMB             SMB          diode          4
+D10                      DIODE-SMB             SMB          diode          4
+D11      1N4148          1N4148                DO35-10      diode          1
+DEBUG                    M02                   02P          con-amp-quick  1
+ERR                      LED5MM                LED5MM       led            2
+F1       500mA           SHK20L                SHK20L       fuse           3
+HALL                     M03                   03P          con-amp-quick  1
+HALL-JT                  PINHD-1X2             1X02         pinhead        2
+IC1      MEGA328P        MEGA8-P               DIL28-3      atmel          1
+IC2      LM393N          LM393N                DIL08        linear         4
+IC3      MAX232          MAX232                DIL16        maxim          2
+IC4      7812            78XXS                 78XXS        v-reg          4
+IC5      7805            78XXS                 78XXS        v-reg          4
+K1       351             351                   351          relay          3
+LED33                    M02                   02P          con-amp-quick  2
+LED45                    M02                   02P          con-amp-quick  2
+LHALL    rojo            LED5MM                LED5MM       led            2
+MOTOR                    M02                   02P          con-amp-quick  3
+PGM                      PINHD-1X5             1X05         pinhead        1
+PWM-JT                   PINHD-1X2             1X02         pinhead        2
+Q1       16MHZ           CRYTALHC49U-V         HC49U-V      crystal        1
+Q2       BC548B          BC548B                TO92-EBC     transistor-npn 3
+Q3       BC548B          BC548B                TO92-EBC     transistor-npn 3
+Q4       BC548B          BC548B                TO92-EBC     transistor-npn 3
+Q5       BC548B          BC548B                TO92-EBC     transistor-npn 3
+Q6       IRLZ44N-IRFZ44N IRF840                TO220        transistor-fet 3
+Q7       BC548B          BC548B                TO92-EBC     transistor-npn 3
+Q8       BC548B          BC548B                TO92-EBC     transistor-npn 4
+R1       2k2             R-EU_0204/7           0204/7       rcl            3
+R2       1k5             R-EU_0204/7           0204/7       rcl            3
+R3       1k5             R-EU_0204/7           0204/7       rcl            3
+R4       22              R-EU_0204/7           0204/7       rcl            3
+R5       10k             R-EU_0204/7           0204/7       rcl            1
+R6       10k             R-EU_0204/7           0204/7       rcl            2
+R7       10k             R-EU_0204/7           0204/7       rcl            2
+R8       10R             R-EU_0204/7           0204/7       rcl            1
+R9       100R            R-EU_0204/7           0204/7       rcl            1
+R10      100R            R-EU_0204/7           0204/7       rcl            1
+R11      100R            R-EU_0204/7           0204/7       rcl            1
+R12      10k             R-EU_0204/7           0204/7       rcl            2
+R13      10k             R-EU_0204/7           0204/7       rcl            2
+R14      1k              R-EU_0204/7           0204/7       rcl            2
+R15      1k              R-EU_0204/7           0204/7       rcl            2
+R16      10k             R-EU_0204/7           0204/7       rcl            1
+R17      10k             R-EU_0204/7           0204/7       rcl            3
+R18      150             R-EU_0204/7           0204/7       rcl            3
+R19      2k2             R-EU_0204/7           0204/7       rcl            3
+R20      4k7             R-EU_0204/7           0204/7       rcl            3
+R21      4k7             R-EU_0204/7           0204/7       rcl            3
+R22      10k             R-EU_0204/7           0204/7       rcl            3
+R23      4k7             R-EU_0204/7           0204/7       rcl            3
+R24      22k             R-EU_0204/7           0204/7       rcl            3
+R25      10k             R-EU_0204/7           0204/7       rcl            2
+R26      2k2             R-EU_0204/7           0204/7       rcl            2
+R27      1k              R-EU_0204/7           0204/7       rcl            2
+R28      1k              R-EU_0204/7           0204/7       rcl            2
+R29      10k             R-EU_0204/7           0204/7       rcl            3
+R30      2k2             R-EU_0204/7           0204/7       rcl            3
+R31      9k1             R-EU_0204/7           0204/7       rcl            4
+R32      1k              R-EU_0204/7           0204/7       rcl            4
+R33      680             R-EU_0204/7           0204/7       rcl            4
+R34      10k             R-EU_0204/7           0204/7       rcl            4
+R35      1k              R-EU_0204/7           0204/7       rcl            4
+R37      4k7             R-EU_0204/7           0204/7       rcl            4
+R38      1k              R-EU_0204/7           0204/7       rcl            4
+R39      100k            R-EU_0204/7           0204/7       rcl            1
+R40      10k             R-EU_0204/7           0204/7       rcl            1
+R41      1k              R-EU_0204/7           0204/7       rcl            2
+R42      2k2             R-EU_0204/7           0204/7       rcl            1
+RPM                      M02                   02P          con-amp-quick  1
+RST                      PINHD-1X2             1X02         pinhead        1
+RX                       LED5MM                LED5MM       led            2
+SHUNT    1R 1W           R-EU_0207/10          0207/10      rcl            3
+T-PWM                    PINHD-1X1             1X01         pinhead        2
+T1       BC548           -NPN-TO92-EBC         TO92-EBC     transistor     2
+T2       BC337           BC337-16-NPN-TO92-CBE TO92-CBE     transistor     3
+T3       BC327           BC327-PNP-TO92-EBC    TO92-EBC     transistor     3
+T4       BC327           BC327-PNP-TO92-EBC    TO92-EBC     transistor     3
+TX                       LED5MM                LED5MM       led            2
+VHS                      PINHD-1X3             1X03         pinhead        1

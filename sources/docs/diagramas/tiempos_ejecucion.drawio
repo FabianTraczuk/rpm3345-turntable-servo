@@ -1,0 +1,199 @@
+<mxfile host="Electron" pages="1">
+  <diagram id="linea_tiempo_arranque" name="linea_tiempo_arranque">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1020" pageHeight="1740" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="lt_th" parent="1" style="text;html=1;align=right;verticalAlign=middle;fontStyle=1;" value="t" vertex="1">
+          <mxGeometry height="30" width="120" x="40" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_sh" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontStyle=1;" value="Paso" vertex="1">
+          <mxGeometry height="30" width="560" x="240" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_hh" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontStyle=1;" value="Hoy" vertex="1">
+          <mxGeometry height="30" width="140" x="830" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_axis" edge="1" parent="1" style="endArrow=block;html=1;strokeWidth=3;strokeColor=#333333;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="200" y="160" as="sourcePoint" />
+            <mxPoint x="200" y="1440" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lt_t0" parent="1" style="text;html=1;align=right;verticalAlign=middle;fontStyle=1;" value="0" vertex="1">
+          <mxGeometry height="50" width="120" x="40" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_k0" parent="1" style="ellipse;html=1;fillColor=#333333;strokeColor=#333333;" value="" vertex="1">
+          <mxGeometry height="14" width="14" x="193" y="178" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_s0" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" value="Reset: el micro espera el arranque del cristal (fusibles)" vertex="1">
+          <mxGeometry height="50" width="560" x="240" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_h0" parent="1" style="text;html=1;align=center;verticalAlign=middle;" value="hardware" vertex="1">
+          <mxGeometry height="50" width="140" x="830" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_t2" parent="1" style="text;html=1;align=right;verticalAlign=middle;fontStyle=1;" value="0 a 2000 ms" vertex="1">
+          <mxGeometry height="50" width="120" x="40" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_k2" parent="1" style="ellipse;html=1;fillColor=#333333;strokeColor=#333333;" value="" vertex="1">
+          <mxGeometry height="14" width="14" x="193" y="258" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_s2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="_delay_ms (BOOT_WAIT): que todo se tranquilice y no se confunda nada" vertex="1">
+          <mxGeometry height="50" width="560" x="240" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_h2" parent="1" style="text;html=1;align=center;verticalAlign=middle;" value="hecho" vertex="1">
+          <mxGeometry height="50" width="140" x="830" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_e2" edge="1" parent="1" source="lt_s0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="lt_s2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_t3" parent="1" style="text;html=1;align=right;verticalAlign=middle;fontStyle=1;" value="2000 ms" vertex="1">
+          <mxGeometry height="50" width="120" x="40" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_k3" parent="1" style="ellipse;html=1;fillColor=#333333;strokeColor=#333333;" value="" vertex="1">
+          <mxGeometry height="14" width="14" x="193" y="338" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_s3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="M_CONFIG_PORTS: PWM y autorizacion del rele en 0, latido, entradas (hall, fusible, rele, pulsadores, DEBUG)" vertex="1">
+          <mxGeometry height="50" width="560" x="240" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_h3" parent="1" style="text;html=1;align=center;verticalAlign=middle;" value="sin hall ni fallas" vertex="1">
+          <mxGeometry height="50" width="140" x="830" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_e3" edge="1" parent="1" source="lt_s2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="lt_s3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_s4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="f_eeprom_load: parametros a RAM (+~60 ms si carga los defaults)" vertex="1">
+          <mxGeometry height="50" width="560" x="240" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_h4" parent="1" style="text;html=1;align=center;verticalAlign=middle;" value="hecho" vertex="1">
+          <mxGeometry height="50" width="140" x="830" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_e4" edge="1" parent="1" source="lt_s3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="lt_s4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_s5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="Timer2: tick de 1 ms" vertex="1">
+          <mxGeometry height="50" width="560" x="240" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_h5" parent="1" style="text;html=1;align=center;verticalAlign=middle;" value="hecho" vertex="1">
+          <mxGeometry height="50" width="140" x="830" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_e5" edge="1" parent="1" source="lt_s4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="lt_s5" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_s6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="G_SPEED_NOW = START_SPD y LED de velocidad" vertex="1">
+          <mxGeometry height="50" width="560" x="240" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_h6" parent="1" style="text;html=1;align=center;verticalAlign=middle;" value="hecho" vertex="1">
+          <mxGeometry height="50" width="140" x="830" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_e6" edge="1" parent="1" source="lt_s5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="lt_s6" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_s7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="Timer0: PWM con duty 0, salida desconectada" vertex="1">
+          <mxGeometry height="50" width="560" x="240" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_h7" parent="1" style="text;html=1;align=center;verticalAlign=middle;" value="hecho" vertex="1">
+          <mxGeometry height="50" width="140" x="830" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_e7" edge="1" parent="1" source="lt_s6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="lt_s7" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_s8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Timer1: disparo del ADC del AUDIO. INT1: hall" vertex="1">
+          <mxGeometry height="50" width="560" x="240" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_h8" parent="1" style="text;html=1;align=center;verticalAlign=middle;" value="en espera" vertex="1">
+          <mxGeometry height="50" width="140" x="830" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_e8" edge="1" parent="1" source="lt_s7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="lt_s8" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_s9" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="Jumper de DEBUG: f_serial_init" vertex="1">
+          <mxGeometry height="50" width="560" x="240" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_h9" parent="1" style="text;html=1;align=center;verticalAlign=middle;" value="hecho" vertex="1">
+          <mxGeometry height="50" width="140" x="830" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_e9" edge="1" parent="1" source="lt_s8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="lt_s9" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_s10" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="sei (): arrancan las interrupciones" vertex="1">
+          <mxGeometry height="50" width="560" x="240" y="880" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_h10" parent="1" style="text;html=1;align=center;verticalAlign=middle;" value="hecho" vertex="1">
+          <mxGeometry height="50" width="140" x="830" y="880" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_e10" edge="1" parent="1" source="lt_s9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="lt_s10" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_t11" parent="1" style="text;html=1;align=right;verticalAlign=middle;fontStyle=1;" value="~2002 ms" vertex="1">
+          <mxGeometry height="50" width="120" x="40" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_k11" parent="1" style="ellipse;html=1;fillColor=#333333;strokeColor=#333333;" value="" vertex="1">
+          <mxGeometry height="14" width="14" x="193" y="978" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_s11" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="OK a la PC (7 bytes, ~1,8 ms)" vertex="1">
+          <mxGeometry height="50" width="560" x="240" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_h11" parent="1" style="text;html=1;align=center;verticalAlign=middle;" value="hecho" vertex="1">
+          <mxGeometry height="50" width="140" x="830" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_e11" edge="1" parent="1" source="lt_s10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="lt_s11" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_s12" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Latido al watchdog por hardware (PULSE, en el lazo). Watchdog interno del AVR" vertex="1">
+          <mxGeometry height="50" width="560" x="240" y="1040" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_h12" parent="1" style="text;html=1;align=center;verticalAlign=middle;" value="latido hecho, WDT en espera" vertex="1">
+          <mxGeometry height="50" width="140" x="830" y="1040" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_e12" edge="1" parent="1" source="lt_s11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="lt_s12" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_s13" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;fontStyle=1;" value="f_rele_onoff (ON, arranque): autoriza el rele si se cumplen las reglas. Una linea antes del lazo" vertex="1">
+          <mxGeometry height="50" width="560" x="240" y="1120" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_h13" parent="1" style="text;html=1;align=center;verticalAlign=middle;" value="esqueleto, sin reglas" vertex="1">
+          <mxGeometry height="50" width="140" x="830" y="1120" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_e13" edge="1" parent="1" source="lt_s12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="lt_s13" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_s16" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="Arranca el motor en la ultima velocidad elegida (START_SPD, de la EEPROM)" vertex="1">
+          <mxGeometry height="50" width="560" x="240" y="1200" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_h16" parent="1" style="text;html=1;align=center;verticalAlign=middle;" value="hecho" vertex="1">
+          <mxGeometry height="50" width="140" x="830" y="1200" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_e16" edge="1" parent="1" source="lt_s13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="lt_s16" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_s14" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;fontStyle=1;" value="IDLE: el lazo principal queda dando vueltas mientras no pasa nada" vertex="1">
+          <mxGeometry height="50" width="560" x="240" y="1280" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_h14" parent="1" style="text;html=1;align=center;verticalAlign=middle;" value="hecho" vertex="1">
+          <mxGeometry height="50" width="140" x="830" y="1280" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_e14" edge="1" parent="1" source="lt_s16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="lt_s14" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_t15" parent="1" style="text;html=1;align=right;verticalAlign=middle;fontStyle=1;" value="~2500 ms" vertex="1">
+          <mxGeometry height="50" width="120" x="40" y="1360" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_k15" parent="1" style="ellipse;html=1;fillColor=#333333;strokeColor=#333333;" value="" vertex="1">
+          <mxGeometry height="14" width="14" x="193" y="1378" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_s15" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="Primer TLM (latido cada 500 ms)" vertex="1">
+          <mxGeometry height="50" width="560" x="240" y="1360" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_h15" parent="1" style="text;html=1;align=center;verticalAlign=middle;" value="hecho" vertex="1">
+          <mxGeometry height="50" width="140" x="830" y="1360" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_e15" edge="1" parent="1" source="lt_s14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="lt_s15" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lt_nota" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=14;spacing=8;fillColor=#f5f5f5;strokeColor=#999999;whiteSpace=wrap;" value="&lt;b&gt;Linea de tiempo del arranque&lt;/b&gt; (main.c): del reset al IDLE (lazo principal).&lt;div&gt;&lt;b&gt;Rele:&lt;/b&gt; cierra con dos lineas a la vez: la autorizacion del micro y el OK del control analogico.&lt;/div&gt;&lt;div&gt;&lt;b&gt;Autorizacion del micro:&lt;/b&gt; arranca en 0 (pull-down y M_CONFIG_PORTS) y la cambia solo f_rele_onoff (mode, origen), lugar unico donde se activa o desactiva. Ahi se controla la solicitud segun las reglas de activacion.&lt;/div&gt;&lt;div&gt;&lt;b&gt;El micro no autoriza el rele hasta terminar de inicializar todo:&lt;/b&gt; f_rele_onoff va una linea antes del lazo.&lt;/div&gt;&lt;div&gt;&lt;b&gt;Colores:&lt;/b&gt; gris hardware, verde hecho, amarillo en espera, rojo autorizacion del rele.&lt;/div&gt;" vertex="1">
+          <mxGeometry height="230" width="930" x="40" y="1470" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

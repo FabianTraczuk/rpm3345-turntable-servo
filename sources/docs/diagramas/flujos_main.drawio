@@ -1,0 +1,235 @@
+<mxfile host="Electron" pages="1">
+  <diagram id="main" name="main">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1550" pageHeight="2950" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="m_s" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="START&lt;div&gt;main&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="300" x="300" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="m_b1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="_delay_ms (BOOT_WAIT) // ruido del encendido" vertex="1">
+          <mxGeometry height="50" width="380" x="260" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="m_b2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="M_CONFIG_PORTS // DEBUG y SW_RPM con pull-up, FUSE y HALL entrada, PWMO, RELAY y PULSE en bajo, LERR en alto (apagado), LED_RPM" vertex="1">
+          <mxGeometry height="70" width="380" x="260" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="m_b3" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="f_eeprom_load // parametros a RAM, siempre" vertex="1">
+          <mxGeometry height="50" width="380" x="260" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="m_b4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="M_CONFIG_TIMER_2&lt;div&gt;M_ENABLE_TIMER_2 // tick de 1 ms&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="380" x="260" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="m_hl" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="M_CONFIG_HALL // INT1 flanco de subida, baja el flag viejo&lt;div&gt;M_ENABLE_HALL&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="380" x="260" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="m_b5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="G_SPEED_NOW = M_SW_RPM_SPEED // la posicion del interruptor&lt;div&gt;M_LED_RPM (G_SPEED_NOW)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="380" x="260" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="m_pw" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="f_pwm_init // Timer0 andando, duty 0, salida desconectada" vertex="1">
+          <mxGeometry height="50" width="380" x="260" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="m_b6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="G_DEBUG = 0" vertex="1">
+          <mxGeometry height="50" width="380" x="260" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="m_d1" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="M_DEBUG_JUMPER?" vertex="1">
+          <mxGeometry height="100" width="240" x="330" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="m_j1" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="G_DEBUG = 1&lt;div&gt;f_serial_init&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="260" x="680" y="820" as="geometry" />
+        </mxCell>
+        <mxCell id="m_fu" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="f_control_fuse // fusible: antes de arrancar y de autorizar" vertex="1">
+          <mxGeometry height="50" width="380" x="260" y="930" as="geometry" />
+        </mxCell>
+        <mxCell id="m_mot" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="f_control_start // arranca el motor en G_SPEED_NOW (en falla, no)" vertex="1">
+          <mxGeometry height="50" width="380" x="260" y="1090" as="geometry" />
+        </mxCell>
+        <mxCell id="m_rel" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="f_rele_onoff (RELAY_ON, ORIGIN_BOOT) // en falla, no autoriza" vertex="1">
+          <mxGeometry height="60" width="380" x="260" y="1170" as="geometry" />
+        </mxCell>
+        <mxCell id="m_b7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="sei ()" vertex="1">
+          <mxGeometry height="50" width="380" x="260" y="1260" as="geometry" />
+        </mxCell>
+        <mxCell id="m_d2" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="G_DEBUG?" vertex="1">
+          <mxGeometry height="90" width="180" x="360" y="1340" as="geometry" />
+        </mxCell>
+        <mxCell id="m_ack" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="f_serial_send_ack // la PC se entera de que el micro esta en linea" vertex="1">
+          <mxGeometry height="60" width="340" x="640" y="1355" as="geometry" />
+        </mxCell>
+        <mxCell id="m_b8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="for (;;) // lazo principal" vertex="1">
+          <mxGeometry height="50" width="380" x="260" y="1460" as="geometry" />
+        </mxCell>
+        <mxCell id="m_hb" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="f_control_heartbeat // latido al watchdog analogico" vertex="1">
+          <mxGeometry height="50" width="380" x="260" y="1540" as="geometry" />
+        </mxCell>
+        <mxCell id="m_per" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="f_control_period // vuelta y tramo de cada iman" vertex="1">
+          <mxGeometry height="50" width="380" x="260" y="1620" as="geometry" />
+        </mxCell>
+        <mxCell id="m_fu2" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="f_control_fuse // fusible" vertex="1">
+          <mxGeometry height="50" width="380" x="260" y="1940" as="geometry" />
+        </mxCell>
+        <mxCell id="m_btn" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="f_control_switch // interruptor 33/45" vertex="1">
+          <mxGeometry height="50" width="380" x="260" y="2100" as="geometry" />
+        </mxCell>
+        <mxCell id="m_d3" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="G_DEBUG?" vertex="1">
+          <mxGeometry height="90" width="180" x="360" y="2180" as="geometry" />
+        </mxCell>
+        <mxCell id="m_rx" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="f_serial_rx_timeout // descarta un frame cortado" vertex="1">
+          <mxGeometry height="50" width="380" x="260" y="2300" as="geometry" />
+        </mxCell>
+        <mxCell id="m_d4" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="G_COMM_STATE_ISR == COMM_READY?" vertex="1">
+          <mxGeometry height="110" width="300" x="300" y="2380" as="geometry" />
+        </mxCell>
+        <mxCell id="m_gc" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="cmd = f_serial_get_command" vertex="1">
+          <mxGeometry height="50" width="300" x="680" y="2410" as="geometry" />
+        </mxCell>
+        <mxCell id="m_d5" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="cmd != 0?" vertex="1">
+          <mxGeometry height="90" width="220" x="720" y="2500" as="geometry" />
+        </mxCell>
+        <mxCell id="m_pc" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="f_serial_process_cmd (cmd) // el OK baja G_COMM_WAITING" vertex="1">
+          <mxGeometry height="60" width="300" x="680" y="2630" as="geometry" />
+        </mxCell>
+        <mxCell id="m_b12" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="f_serial_wait_for // sin respuesta en 200 ms: no hay PC, deja de esperar" vertex="1">
+          <mxGeometry height="60" width="380" x="260" y="2730" as="geometry" />
+        </mxCell>
+        <mxCell id="m_b13" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="f_serial_telemetry // FLT, TLM con periodo o latido cada 500 ms" vertex="1">
+          <mxGeometry height="60" width="380" x="260" y="2820" as="geometry" />
+        </mxCell>
+        <mxCell id="m_nota" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=14;spacing=8;fillColor=#f5f5f5;strokeColor=#999999;whiteSpace=wrap;" value="&lt;b&gt;main (main.c)&lt;/b&gt; - Comunicacion, PWM, pulsador 33/45, latido, fusible y medicion del hall.&lt;div&gt;&lt;b&gt;Orden de arranque:&lt;/b&gt; el fusible se revisa antes de arrancar el motor y de autorizar el rele. f_rele_onoff va antes de sei.&lt;/div&gt;&lt;div&gt;&lt;b&gt;Recepcion (agregada 2026-10-20, en amarillo):&lt;/b&gt; ISR_rx arma el frame y levanta COMM_READY; el lazo lo atiende. El OK de la PC termina la espera en el acto: los 200 ms quedan solo como plazo sin PC.&lt;/div&gt;&lt;div&gt;&lt;b&gt;Sin jumper&lt;/b&gt; el USART no se prende; lo demas anda igual.&lt;/div&gt;&lt;div&gt;&lt;b&gt;Lazo de velocidad (2026-10-20, etapa B, en amarillo):&lt;/b&gt; f_control_update va despues de f_control_period, con la vuelta recien medida.&lt;/div&gt;&lt;div&gt;&lt;b&gt;Fallas del hall (2026-10-20, en amarillo):&lt;/b&gt; f_control_faults va despues de f_control_update.&lt;/div&gt;&lt;div&gt;&lt;b&gt;LED de error (2026-10-20):&lt;/b&gt; f_control_led va despues de f_control_faults.&lt;/div&gt;&lt;div&gt;&lt;b&gt;Sobrecorriente (2026-10-20, en amarillo):&lt;/b&gt; f_control_overcurrent al lado de f_control_fuse, en el arranque y en el lazo.&lt;/div&gt;&lt;div&gt;&lt;b&gt;Interruptor 33/45 (2026-10-21, en amarillo):&lt;/b&gt; arranca en la velocidad que marca el interruptor y f_control_switch la sigue; reemplaza al pulsador y a START_SPD.&lt;/div&gt;" vertex="1">
+          <mxGeometry height="320" width="440" x="1060" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="main_e1" edge="1" parent="1" source="m_s" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="m_b1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="main_e2" edge="1" parent="1" source="m_b1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="m_b2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="main_e3" edge="1" parent="1" source="m_b2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="m_b3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="main_e4" edge="1" parent="1" source="m_b3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="m_b4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="main_e5" edge="1" parent="1" source="m_b4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="m_hl" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="main_e6" edge="1" parent="1" source="m_hl" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="m_b5" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="main_e7" edge="1" parent="1" source="m_b5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="m_pw" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="main_e8" edge="1" parent="1" source="m_pw" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="m_b6" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="main_e9" edge="1" parent="1" source="m_b6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="m_d1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="main_e10" edge="1" parent="1" source="m_d1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="m_j1" value="SI">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="main_e11" edge="1" parent="1" source="m_d1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="m_fu" value="NO">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="main_e12" edge="1" parent="1" source="m_j1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" target="m_fu" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="810" y="955" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="main_e13" edge="1" parent="1" source="m_fu" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="m_ov1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="main_e14" edge="1" parent="1" source="m_mot" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="m_rel" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="main_e15" edge="1" parent="1" source="m_rel" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="m_b7" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="main_e16" edge="1" parent="1" source="m_b7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="m_d2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="main_e17" edge="1" parent="1" source="m_d2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="m_ack" value="SI">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="main_e18" edge="1" parent="1" source="m_d2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="m_b8" value="NO">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="main_e19" edge="1" parent="1" source="m_ack" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" target="m_b8" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="810" y="1485" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="main_e20" edge="1" parent="1" source="m_b8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="m_hb" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="main_e21" edge="1" parent="1" source="m_hb" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="m_per" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="main_e22" edge="1" parent="1" source="m_per" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="m_upd" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="main_e23" edge="1" parent="1" source="m_fu2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="m_ov2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="main_e24" edge="1" parent="1" source="m_btn" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="m_d3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="main_e25" edge="1" parent="1" source="m_d3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="m_rx" value="SI">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="main_e26" edge="1" parent="1" source="m_d3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;entryX=0;entryY=0.3;" target="m_b8" value="NO">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="240" y="2225" />
+              <mxPoint x="240" y="1475" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="main_e27" edge="1" parent="1" source="m_rx" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="m_d4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="main_e28" edge="1" parent="1" source="m_d4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="m_gc" value="SI">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="main_e29" edge="1" parent="1" source="m_d4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="m_b12" value="NO">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="main_e30" edge="1" parent="1" source="m_gc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="m_d5" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="main_e31" edge="1" parent="1" source="m_d5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="m_pc" value="SI">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="main_e32" edge="1" parent="1" source="m_d5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=1;entryY=0.3;" target="m_b12" value="NO">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1010" y="2545" />
+              <mxPoint x="1010" y="2748" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="main_e33" edge="1" parent="1" source="m_pc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=1;entryY=0.7;" target="m_b12" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="830" y="2772" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="main_e34" edge="1" parent="1" source="m_b12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="m_b13" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="main_e35" edge="1" parent="1" source="m_b13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;entryX=0;entryY=0.7;" target="m_b8" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="200" y="2850" />
+              <mxPoint x="200" y="1495" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      <mxCell id="m_upd" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="f_control_update // PI: corrige el duty con cada vuelta nueva" vertex="1"><mxGeometry height="50" width="380" x="260" y="1700" as="geometry" /></mxCell><mxCell id="main_e36" edge="1" parent="1" source="m_upd" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="m_flt" value=""><mxGeometry relative="1" as="geometry" /></mxCell><mxCell id="m_flt" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="f_control_faults // fallas P, H y L" vertex="1"><mxGeometry height="50" width="380" x="260" y="1780" as="geometry" /></mxCell><mxCell id="main_e37" edge="1" parent="1" source="m_flt" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="m_led" value=""><mxGeometry relative="1" as="geometry" /></mxCell><mxCell id="m_led" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="f_control_led // LED de error por parpadeos" vertex="1"><mxGeometry height="50" width="380" x="260" y="1860" as="geometry" /></mxCell><mxCell id="main_e38" edge="1" parent="1" source="m_led" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="m_fu2" value=""><mxGeometry relative="1" as="geometry" /></mxCell><mxCell id="m_ov1" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="f_control_overcurrent // sobrecorriente: antes de arrancar y de autorizar" vertex="1"><mxGeometry height="50" width="380" x="260" y="1010" as="geometry" /></mxCell><mxCell id="main_e39" edge="1" parent="1" source="m_ov1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="m_mot" value=""><mxGeometry relative="1" as="geometry" /></mxCell><mxCell id="m_ov2" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="f_control_overcurrent // sobrecorriente" vertex="1"><mxGeometry height="50" width="380" x="260" y="2020" as="geometry" /></mxCell><mxCell id="main_e40" edge="1" parent="1" source="m_ov2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="m_btn" value=""><mxGeometry relative="1" as="geometry" /></mxCell></root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,307 @@
+<mxfile host="Electron" pages="7">
+  <diagram id="f_eeprom_load" name="f_eeprom_load">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="600" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="el_s" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="START&lt;div&gt;f_eeprom_load" vertex="1">
+          <mxGeometry height="60" width="300" x="300" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="el_rd" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="Leer de la EEPROM:&lt;div&gt;count (byte 0), valores a G_PARAMS,&lt;div&gt;crc (despues de los valores)" vertex="1">
+          <mxGeometry height="80" width="300" x="300" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="el_crc" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="crc_calc = CRC16 de count + G_PARAMS" vertex="1">
+          <mxGeometry height="50" width="300" x="300" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="el_d" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="count == PARAM_COUNT&lt;div&gt;y crc == crc_calc?" vertex="1">
+          <mxGeometry height="110" width="280" x="310" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="el_def" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="f_eeprom_defaults&lt;div&gt;G_EEPROM_BAD = 1" vertex="1">
+          <mxGeometry height="60" width="220" x="650" y="355" as="geometry" />
+        </mxCell>
+        <mxCell id="el_e" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="RETURN" vertex="1">
+          <mxGeometry height="50" width="300" x="300" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="el_e1" edge="1" parent="1" source="el_s" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="el_rd" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="el_e2" edge="1" parent="1" source="el_rd" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="el_crc" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="el_e3" edge="1" parent="1" source="el_crc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="el_d" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="el_e4" edge="1" parent="1" source="el_d" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="el_def" value="NO">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="el_e5" edge="1" parent="1" source="el_d" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="el_e" value="SI">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="el_e6" edge="1" parent="1" source="el_def" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" target="el_e" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="760" y="515" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="el_nota" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=12;spacing=8;fillColor=#f5f5f5;strokeColor=#999999;whiteSpace=wrap;" value="&lt;b&gt;f_eeprom_load (eeprom.c)&lt;/b&gt; - la llama main al arrancar, &lt;b&gt;siempre&lt;/b&gt; (con o sin jumper): los parametros los usa todo el equipo.&lt;div&gt;&lt;div&gt;&lt;b&gt;EEPROM:&lt;/b&gt; [count (1 byte)] [valores, 4 bytes c/u] [CRC16 (2 bytes)] = 123 bytes.&lt;div&gt;&lt;div&gt;&lt;b&gt;No coincide&lt;/b&gt; la cantidad o el CRC (vacia, corrupta o tabla cambiada): defaults, y se graban. G_EEPROM_BAD queda para el display (E) y la telemetria.&lt;div&gt;&lt;div&gt;&lt;b&gt;Globales nuevas:&lt;/b&gt; G_PARAMS [PARAM_COUNT] (int32, RAM, solo el lazo), G_EEPROM_BAD (uint8)." vertex="1">
+          <mxGeometry height="300" width="440" x="920" y="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="f_eeprom_defaults" name="f_eeprom_defaults">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="ed_s" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="START&lt;div&gt;f_eeprom_defaults" vertex="1">
+          <mxGeometry height="60" width="300" x="300" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ed_cp" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="Para cada i: G_PARAMS [i] =&lt;div&gt;default de PARAM_TABLE [i] (flash)" vertex="1">
+          <mxGeometry height="70" width="300" x="300" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="ed_e1" edge="1" parent="1" source="ed_s" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="ed_cp" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ed_sv" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="f_eeprom_save" vertex="1">
+          <mxGeometry height="60" width="300" x="300" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="ed_e2" edge="1" parent="1" source="ed_cp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="ed_sv" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ed_e" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="RETURN" vertex="1">
+          <mxGeometry height="50" width="300" x="300" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="ed_e3" edge="1" parent="1" source="ed_sv" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="ed_e" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ed_nota" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=12;spacing=8;fillColor=#f5f5f5;strokeColor=#999999;whiteSpace=wrap;" value="&lt;b&gt;f_eeprom_defaults (eeprom.c)&lt;/b&gt; - vuelve a los valores de fabrica y los graba.&lt;div&gt;&lt;div&gt;La usan f_eeprom_load (EEPROM mala) y DEFAULTS." vertex="1">
+          <mxGeometry height="150" width="420" x="700" y="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="f_eeprom_set" name="f_eeprom_set">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="es_s" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="START&lt;div&gt;f_eeprom_set (index, value)" vertex="1">
+          <mxGeometry height="60" width="300" x="300" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="es_a" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="G_PARAMS [index] = value" vertex="1">
+          <mxGeometry height="50" width="300" x="300" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="es_e1" edge="1" parent="1" source="es_s" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="es_a" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es_sv" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="f_eeprom_save" vertex="1">
+          <mxGeometry height="60" width="300" x="300" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="es_e2" edge="1" parent="1" source="es_a" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="es_sv" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es_e" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="RETURN" vertex="1">
+          <mxGeometry height="50" width="300" x="300" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="es_e3" edge="1" parent="1" source="es_sv" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="es_e" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es_nota" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=12;spacing=8;fillColor=#f5f5f5;strokeColor=#999999;whiteSpace=wrap;" value="&lt;b&gt;f_eeprom_set (eeprom.c)&lt;/b&gt; - cambia un parametro en RAM y lo graba.&lt;div&gt;&lt;div&gt;&lt;b&gt;No valida:&lt;/b&gt; el valor ya viene controlado por quien llama (f_cmd_set)." vertex="1">
+          <mxGeometry height="150" width="420" x="700" y="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="f_eeprom_save" name="f_eeprom_save">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="ev_s" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="START&lt;div&gt;f_eeprom_save" vertex="1">
+          <mxGeometry height="60" width="340" x="300" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ev_c" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="eeprom_update_byte (0, PARAM_COUNT)" vertex="1">
+          <mxGeometry height="50" width="340" x="300" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="ev_e1" edge="1" parent="1" source="ev_s" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="ev_c" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ev_b" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="eeprom_update_block (G_PARAMS&lt;div&gt;a partir del byte 1)" vertex="1">
+          <mxGeometry height="60" width="340" x="300" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="ev_e2" edge="1" parent="1" source="ev_c" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="ev_b" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ev_crc" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="crc = CRC16 de count + G_PARAMS" vertex="1">
+          <mxGeometry height="50" width="340" x="300" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="ev_e3" edge="1" parent="1" source="ev_b" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="ev_crc" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ev_w" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="eeprom_update_word (byte 1 + 4 x PARAM_COUNT, crc)" vertex="1">
+          <mxGeometry height="50" width="340" x="300" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="ev_e4" edge="1" parent="1" source="ev_crc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="ev_w" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ev_e" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="RETURN" vertex="1">
+          <mxGeometry height="50" width="340" x="300" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="ev_e5" edge="1" parent="1" source="ev_w" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="ev_e" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ev_nota" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=12;spacing=8;fillColor=#f5f5f5;strokeColor=#999999;whiteSpace=wrap;" value="&lt;b&gt;f_eeprom_save (eeprom.c)&lt;/b&gt; - graba la tabla entera con su CRC.&lt;div&gt;&lt;div&gt;&lt;b&gt;update&lt;/b&gt; (avr-libc) solo escribe los bytes que cambiaron: la EEPROM aguanta ~100.000 escrituras por celda.&lt;div&gt;&lt;div&gt;Cada byte escrito tarda ~3,3 ms. Un SET cambia hasta 6 bytes (valor + CRC): el lazo se frena ~20 ms. Las ISR siguen andando." vertex="1">
+          <mxGeometry height="260" width="420" x="740" y="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="f_param_find" name="f_param_find">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="600" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="pf_s" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="START&lt;div&gt;f_param_find (name, length)" vertex="1">
+          <mxGeometry height="60" width="300" x="300" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="pf_i" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="i = 0" vertex="1">
+          <mxGeometry height="40" width="300" x="300" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="pf_dl" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="i &lt; PARAM_COUNT?" vertex="1">
+          <mxGeometry height="90" width="200" x="350" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="pf_dc" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="name (length letras) ==&lt;div&gt;nombre de PARAM_TABLE [i]&lt;div&gt;(flash, entero)?" vertex="1">
+          <mxGeometry height="120" width="320" x="290" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="pf_ri" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="RETURN i" vertex="1">
+          <mxGeometry height="50" width="160" x="680" y="365" as="geometry" />
+        </mxCell>
+        <mxCell id="pf_inc" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="i++" vertex="1">
+          <mxGeometry height="40" width="300" x="300" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="pf_rn" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="RETURN PARAM_NONE" vertex="1">
+          <mxGeometry height="50" width="240" x="640" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="pf_e1" edge="1" parent="1" source="pf_s" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="pf_i" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pf_e2" edge="1" parent="1" source="pf_i" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="pf_dl" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pf_e3" edge="1" parent="1" source="pf_dl" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="pf_dc" value="SI">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pf_e4" edge="1" parent="1" source="pf_dl" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="pf_rn" value="NO">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pf_e5" edge="1" parent="1" source="pf_dc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="pf_ri" value="SI">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pf_e6" edge="1" parent="1" source="pf_dc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="pf_inc" value="NO">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pf_e7" edge="1" parent="1" source="pf_inc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;entryX=0;entryY=0.5;" target="pf_dl" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="250" y="510" />
+              <mxPoint x="250" y="245" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pf_nota" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=12;spacing=8;fillColor=#f5f5f5;strokeColor=#999999;whiteSpace=wrap;" value="&lt;b&gt;f_param_find (eeprom.c)&lt;/b&gt; - busca el parametro por nombre. Devuelve su indice, o PARAM_NONE (0xFF) si no existe.&lt;div&gt;&lt;div&gt;Compara contra el nombre en flash (strncmp_P) y exige que el largo coincida: RPM no encuentra RPM33." vertex="1">
+          <mxGeometry height="180" width="420" x="920" y="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="f_param_parse" name="f_param_parse">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="820" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="pp_s" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="START&lt;div&gt;f_param_parse (text, length, decimals, value)" vertex="1">
+          <mxGeometry height="60" width="380" x="280" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="pp_sg" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="Si empieza con - : negativo, se saltea" vertex="1">
+          <mxGeometry height="50" width="380" x="280" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="pp_ip" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="Parte entera: cifras hasta el . o el final&lt;div&gt;mag = mag x 10 + cifra" vertex="1">
+          <mxGeometry height="60" width="380" x="280" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="pp_fp" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="Despues del . : hasta decimals cifras mas&lt;div&gt;si faltan, se completa con ceros (mag x 10)" vertex="1">
+          <mxGeometry height="60" width="380" x="280" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="pp_rd" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="Cifras de mas: si la primera es &gt;= 5,&lt;div&gt;mag + 1 (redondea); el resto se ignora" vertex="1">
+          <mxGeometry height="60" width="380" x="280" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="pp_d" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="Error de sintaxis?&lt;div&gt;(ninguna cifra, algo que no es cifra,&lt;div&gt;mas de 9 cifras)" vertex="1">
+          <mxGeometry height="140" width="340" x="300" y="510" as="geometry" />
+        </mxCell>
+        <mxCell id="pp_bad" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="RETURN RES_ERR_SYNTAX" vertex="1">
+          <mxGeometry height="50" width="240" x="720" y="555" as="geometry" />
+        </mxCell>
+        <mxCell id="pp_ok" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="value = mag, con el signo&lt;div&gt;RETURN RES_OK" vertex="1">
+          <mxGeometry height="60" width="380" x="280" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="pp_e1" edge="1" parent="1" source="pp_s" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="pp_sg" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pp_e2" edge="1" parent="1" source="pp_sg" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="pp_ip" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pp_e3" edge="1" parent="1" source="pp_ip" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="pp_fp" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pp_e4" edge="1" parent="1" source="pp_fp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="pp_rd" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pp_e5" edge="1" parent="1" source="pp_rd" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="pp_d" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pp_e6" edge="1" parent="1" source="pp_d" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="pp_bad" value="SI">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pp_e7" edge="1" parent="1" source="pp_d" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="pp_ok" value="NO">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pp_nota" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=12;spacing=8;fillColor=#f5f5f5;strokeColor=#999999;whiteSpace=wrap;" value="&lt;b&gt;f_param_parse (eeprom.c)&lt;/b&gt; - convierte el texto a entero en unidades de la resolucion, &lt;b&gt;sin punto flotante&lt;/b&gt;: con decimals = 3, 33.4 -&gt; 33400 y 33.3336 -&gt; 33334.&lt;div&gt;&lt;div&gt;&lt;b&gt;RES_ERR_SYNTAX&lt;/b&gt; si: no hay ninguna cifra, aparece algo que no es cifra (salvo un - al principio y un .), o el numero tiene mas de 9 cifras (no entra en int32). Lo va marcando mientras recorre el texto; la pregunta se hace al final.&lt;div&gt;&lt;div&gt;El rango lo controla quien llama." vertex="1">
+          <mxGeometry height="280" width="420" x="1060" y="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="f_param_format" name="f_param_format">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1200" pageHeight="450" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="pt_s" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="START&lt;div&gt;f_param_format (index, text)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="380" x="280" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="pt_n" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="Copiar el nombre (flash) + ," vertex="1">
+          <mxGeometry height="50" width="380" x="280" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="pt_fx" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="n = n + f_format_fixed (G_PARAMS [index], decimals, &amp;text [n])&lt;div&gt;decimals de la tabla (flash)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="480" x="230" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="pt_e" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="RETURN largo del texto" vertex="1">
+          <mxGeometry height="50" width="380" x="280" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="pt_e1" edge="1" parent="1" source="pt_s" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="pt_n" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pt_e2" edge="1" parent="1" source="pt_n" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="pt_fx" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pt_e3" edge="1" parent="1" source="pt_fx" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="pt_e" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pt_nota" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=12;spacing=8;fillColor=#f5f5f5;strokeColor=#999999;whiteSpace=wrap;" value="&lt;b&gt;f_param_format (eeprom.c)&lt;/b&gt; - arma nombre,valor para el PAR. Ej: RPM33,33.333 ; TB_CORR,-150 ; AW_TH,3.00&lt;div&gt;text lo da quien llama: 24 bytes alcanzan (9 del nombre + , + - + 10 cifras + .).&lt;/div&gt;&lt;div&gt;&lt;b&gt;Modificada (Paso 1.5, en amarillo):&lt;/b&gt; el numero lo escribe f_format_fixed, que ahora comparte con el TLM. Mismo resultado que antes.&lt;/div&gt;" vertex="1">
+          <mxGeometry height="180" width="420" x="760" y="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+<diagram id="f_eeprom_fp_crc" name="f_eeprom_fp_crc"><mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="400" math="0" shadow="0"><root><mxCell id="0" /><mxCell id="1" parent="0" /><mxCell id="efc_s" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="START&lt;div&gt;f_eeprom_fp_crc (fp, magnets)&lt;/div&gt;" vertex="1"><mxGeometry height="60" width="300" x="300" y="20" as="geometry" /></mxCell><mxCell id="efc_b" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="crc = _crc16_update (0xFFFF, magnets)&lt;div&gt;para cada byte de fp (2 x HALL_RING_SIZE): crc = _crc16_update (crc, byte)&lt;/div&gt;" vertex="1"><mxGeometry height="70" width="540" x="180" y="120" as="geometry" /></mxCell><mxCell id="efc_e" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="RETURN crc" vertex="1"><mxGeometry height="50" width="300" x="300" y="230" as="geometry" /></mxCell><mxCell id="efc_e1" edge="1" parent="1" source="efc_s" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="efc_b" value=""><mxGeometry relative="1" as="geometry" /></mxCell><mxCell id="efc_e2" edge="1" parent="1" source="efc_b" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="efc_e" value=""><mxGeometry relative="1" as="geometry" /></mxCell><mxCell id="efc_nota" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=14;spacing=8;fillColor=#f5f5f5;strokeColor=#999999;whiteSpace=wrap;" value="&lt;b&gt;f_eeprom_fp_crc (eeprom.c, static)&lt;/b&gt; - CRC16 de magnets + la huella. Nueva (2026-10-20, etapa B)." vertex="1"><mxGeometry height="100" width="380" x="760" y="20" as="geometry" /></mxCell></root></mxGraphModel></diagram><diagram id="f_eeprom_fp_load" name="f_eeprom_fp_load"><mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="480" math="0" shadow="0"><root><mxCell id="0" /><mxCell id="1" parent="0" /><mxCell id="efl_s" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="START&lt;div&gt;f_eeprom_fp_load (fp, magnets)&lt;/div&gt;" vertex="1"><mxGeometry height="60" width="300" x="300" y="20" as="geometry" /></mxCell><mxCell id="efl_b" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="stored = eeprom_read_byte (EE_FP_MAGNETS)&lt;div&gt;eeprom_read_block (fp, EE_FP, 2 x HALL_RING_SIZE)&lt;/div&gt;" vertex="1"><mxGeometry height="60" width="460" x="220" y="120" as="geometry" /></mxCell><mxCell id="efl_d" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="stored != magnets o&lt;div&gt;f_eeprom_fp_crc (fp, stored)&lt;/div&gt;&lt;div&gt;!= eeprom_read_word (EE_FP_CRC)?&lt;/div&gt;" vertex="1"><mxGeometry height="140" width="400" x="250" y="220" as="geometry" /></mxCell><mxCell id="efl_e0" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="RETURN 0 // hay que calibrar" vertex="1"><mxGeometry height="50" width="260" x="720" y="265" as="geometry" /></mxCell><mxCell id="efl_e1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="RETURN 1" vertex="1"><mxGeometry height="50" width="300" x="300" y="400" as="geometry" /></mxCell><mxCell id="efl_e2" edge="1" parent="1" source="efl_s" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="efl_b" value=""><mxGeometry relative="1" as="geometry" /></mxCell><mxCell id="efl_e3" edge="1" parent="1" source="efl_b" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="efl_d" value=""><mxGeometry relative="1" as="geometry" /></mxCell><mxCell id="efl_e4" edge="1" parent="1" source="efl_d" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="efl_e0" value="SI"><mxGeometry relative="1" as="geometry" /></mxCell><mxCell id="efl_e5" edge="1" parent="1" source="efl_d" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="efl_e1" value="NO"><mxGeometry relative="1" as="geometry" /></mxCell><mxCell id="efl_nota" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=14;spacing=8;fillColor=#f5f5f5;strokeColor=#999999;whiteSpace=wrap;" value="&lt;b&gt;f_eeprom_fp_load (eeprom.c)&lt;/b&gt; - Carga la huella de los imanes. Valida si el CRC da bien y se calibro con la misma cantidad de imanes. La llama f_control_start. Nueva (2026-10-20, etapa B).&lt;div&gt;&lt;b&gt;EEPROM:&lt;/b&gt; despues de los parametros, [magnets] [huella, 2 bytes x HALL_RING_SIZE] [CRC16]. Si cambia PARAM_COUNT, se corre y hay que calibrar de nuevo.&lt;/div&gt;" vertex="1"><mxGeometry height="220" width="380" x="1000" y="20" as="geometry" /></mxCell></root></mxGraphModel></diagram><diagram id="f_eeprom_fp_save" name="f_eeprom_fp_save"><mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="330" math="0" shadow="0"><root><mxCell id="0" /><mxCell id="1" parent="0" /><mxCell id="efs_s" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="START&lt;div&gt;f_eeprom_fp_save (fp, magnets)&lt;/div&gt;" vertex="1"><mxGeometry height="60" width="300" x="300" y="20" as="geometry" /></mxCell><mxCell id="efs_b" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="eeprom_update_byte (EE_FP_MAGNETS, magnets)&lt;div&gt;eeprom_update_block (fp, EE_FP, 2 x HALL_RING_SIZE)&lt;/div&gt;&lt;div&gt;eeprom_update_word (EE_FP_CRC, f_eeprom_fp_crc (fp, magnets))&lt;/div&gt;" vertex="1"><mxGeometry height="80" width="540" x="180" y="120" as="geometry" /></mxCell><mxCell id="efs_e" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="RETURN" vertex="1"><mxGeometry height="50" width="300" x="300" y="240" as="geometry" /></mxCell><mxCell id="efs_e1" edge="1" parent="1" source="efs_s" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="efs_b" value=""><mxGeometry relative="1" as="geometry" /></mxCell><mxCell id="efs_e2" edge="1" parent="1" source="efs_b" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="efs_e" value=""><mxGeometry relative="1" as="geometry" /></mxCell><mxCell id="efs_nota" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=14;spacing=8;fillColor=#f5f5f5;strokeColor=#999999;whiteSpace=wrap;" value="&lt;b&gt;f_eeprom_fp_save (eeprom.c)&lt;/b&gt; - Graba la huella de los imanes con su CRC. La llama f_control_cal_sample al aceptar la calibracion. Nueva (2026-10-20, etapa B)." vertex="1"><mxGeometry height="120" width="380" x="760" y="20" as="geometry" /></mxCell></root></mxGraphModel></diagram></mxfile>

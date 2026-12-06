@@ -1,0 +1,66 @@
+<mxfile host="Electron" pages="2">
+  <diagram id="f_get_ms" name="f_get_ms">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="gm_start" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="f_get_ms" vertex="1">
+          <mxGeometry height="50" width="240" x="300" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="gm_read" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="ATOMIC_BLOCK&lt;div&gt;ms = G_MS_TICKS_ISR" vertex="1">
+          <mxGeometry height="60" width="240" x="300" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="gm_end" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="devolver ms" vertex="1">
+          <mxGeometry height="50" width="240" x="300" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="gm_e1" edge="1" parent="1" source="gm_start" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="gm_read" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="gm_e2" edge="1" parent="1" source="gm_read" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="gm_end" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="gm_nota" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=12;spacing=8;fillColor=#f5f5f5;strokeColor=#999999;whiteSpace=wrap;" value="&lt;b&gt;f_get_ms (functions.c)&lt;/b&gt; - devuelve los ms desde el arranque (uint32).&lt;div&gt;&lt;div&gt;&lt;b&gt;Por que ATOMIC_BLOCK:&lt;/b&gt; el AVR lee el uint32 de a un byte. Si ISR_tick entra en el medio, se lee mitad vieja y mitad nueva (ej. 0x00FF -&amp;gt; 0x0100 se puede leer 0x01FF). ATOMIC_BLOCK corta las interrupciones durante la copia, unos pocos ciclos.&lt;div&gt;&lt;div&gt;Uso: if (f_get_ms() - t0 &amp;gt;= espera)." vertex="1">
+          <mxGeometry height="180" width="460" x="600" y="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="f_format_fixed" name="f_format_fixed">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="550" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="ff_s" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="START&lt;div&gt;f_format_fixed (value, decimals, text)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="380" x="280" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ff_sg" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="n = 0&lt;div&gt;si value &lt; 0: text [n++] = -, mag = -value&lt;/div&gt;&lt;div&gt;si no: mag = value&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="380" x="280" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="ff_ip" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="scale = 10^decimals&lt;div&gt;parte entera = mag / scale (ultoa)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="380" x="280" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="ff_fp" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="si decimals &gt; 0: . + mag % scale&lt;div&gt;con ceros a la izquierda (decimals cifras)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="380" x="280" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="ff_e" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="RETURN n (largo, sin el 0)" vertex="1">
+          <mxGeometry height="50" width="380" x="280" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="ff_e1" edge="1" parent="1" source="ff_s" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="ff_sg" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ff_e2" edge="1" parent="1" source="ff_sg" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="ff_ip" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ff_e3" edge="1" parent="1" source="ff_ip" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="ff_fp" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ff_e4" edge="1" parent="1" source="ff_fp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="ff_e" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ff_nota" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=12;spacing=8;fillColor=#f5f5f5;strokeColor=#999999;whiteSpace=wrap;" value="&lt;b&gt;f_format_fixed (functions.c)&lt;/b&gt; - NUEVA, factorizada de f_param_format. Escribe un numero entero con signo como decimal: (33333, 3) -&gt; 33.333 ; (-500, 2) -&gt; -5.00 ; (-150, 0) -&gt; -150.&lt;div&gt;La usan f_param_format (PAR) y f_serial_telemetry (campos 6, 7 y 8 del TLM).&lt;/div&gt;&lt;div&gt;No escribe el 0 final: devuelve el largo y quien llama sigue escribiendo a continuacion.&lt;/div&gt;" vertex="1">
+          <mxGeometry height="180" width="420" x="740" y="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

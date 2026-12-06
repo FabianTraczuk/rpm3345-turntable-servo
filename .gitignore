@@ -1,0 +1,43 @@
+# Respaldos
+BKPZIP/
+*.7z
+*.bkp
+*.drawio.bkp
+
+# Respaldos automaticos de Eagle
+*.b#*
+*.s#*
+
+# Compilacion
+*.elf
+*.o
+*.map
+
+# Python
+__pycache__/
+
+# Capturas del monitor
+sources/PC/captura.csv
+
+# Lista de compras (control interno)
+COMPRAS.md
+
+# Version nueva de la placa, en desarrollo: se publica solo V1.0
+Eagle/RPM3345/*
+!Eagle/RPM3345/V1.0/
+
+# El troubleshooting
+TROUBLESHOOTING_TEMP.md
+
+# circuitos no hace falta ya estan los docs del hardware
+CIRCUITOS.drawio
+
+# CLAUDE.md es mio
+CLAUDE.md
+
+# Documentos internos con la IA
+DOCS_IA/
+sources/docs/DESARROLLO.md
+sources/docs/PENDIENTES.md
+sources/docs/REGLAS_FIRMWARE.md
+sources/docs/SNAPSHOT_ETAPA_B.md

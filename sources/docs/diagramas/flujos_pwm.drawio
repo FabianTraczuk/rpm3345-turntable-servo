@@ -1,0 +1,106 @@
+<mxfile host="Electron" pages="4">
+  <diagram id="f_pwm_init" name="f_pwm_init">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="330" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="pin_s" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="START&lt;div&gt;f_pwm_init&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="300" x="300" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="pin_b1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="M_CONFIG_TIMER_0 // fast PWM 8 bits, duty 0, salida desconectada&lt;div&gt;M_ENABLE_TIMER_0 // sin prescaler: 62,5 kHz&lt;/div&gt;&lt;div&gt;M_ENABLE_PWM_INT // ISR_pwm: reparte la fraccion del duty&lt;/div&gt;" vertex="1">
+          <mxGeometry height="90" width="440" x="230" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="pin_e" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="RETURN" vertex="1">
+          <mxGeometry height="50" width="300" x="300" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="pin_nota" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=14;spacing=8;fillColor=#f5f5f5;strokeColor=#999999;whiteSpace=wrap;" value="&lt;b&gt;f_pwm_init (pwm.c)&lt;/b&gt; - Deja el Timer0 andando con duty 0 y OC0A desconectado: PWMO (PD6) queda en bajo hasta f_pwm_start.&lt;div&gt;&lt;b&gt;Modificada (2026-10-20, en amarillo):&lt;/b&gt; habilita ISR_pwm (desborde del Timer0), que carga OCR0A en cada ciclo con el duty fraccionario.&lt;/div&gt;" vertex="1">
+          <mxGeometry height="160" width="440" x="720" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="f_pwm_init_e1" edge="1" parent="1" source="pin_s" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="pin_b1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f_pwm_init_e2" edge="1" parent="1" source="pin_b1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="pin_e" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="f_pwm_set_duty" name="f_pwm_set_duty">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="340" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="psd_s" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="START&lt;div&gt;f_pwm_set_duty (duty)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="300" x="300" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="psd_b1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="G_PWM_DUTY = duty // para el TLM&lt;div&gt;ATOMIC_BLOCK // ISR_pwm lee los dos juntos&lt;/div&gt;&lt;div&gt;&amp;nbsp; &amp;nbsp; G_PWM_INT_ISR = duty &amp;gt;&amp;gt; 8&lt;/div&gt;&lt;div&gt;&amp;nbsp; &amp;nbsp; G_PWM_FRAC_ISR = duty &amp;amp; 0xFF&lt;/div&gt;" vertex="1">
+          <mxGeometry height="100" width="400" x="250" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="psd_e" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="RETURN" vertex="1">
+          <mxGeometry height="50" width="300" x="300" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="psd_nota" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=14;spacing=8;fillColor=#f5f5f5;strokeColor=#999999;whiteSpace=wrap;" value="&lt;b&gt;f_pwm_set_duty (pwm.c)&lt;/b&gt; - Ancho de pulso de 0 a 255. OCR0A tiene doble buffer: se toma en el proximo ciclo.&lt;div&gt;&lt;b&gt;Modificada (2026-10-20, en amarillo):&lt;/b&gt; duty de 16 bits en 8.8 (parte entera y fraccion en 1/256), de 0 a PWM_DUTY_MAX (0xFF00). No valida: el que llama garantiza el rango. OCR0A lo carga ISR_pwm.&lt;/div&gt;" vertex="1">
+          <mxGeometry height="160" width="440" x="720" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="f_pwm_set_duty_e1" edge="1" parent="1" source="psd_s" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="psd_b1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f_pwm_set_duty_e2" edge="1" parent="1" source="psd_b1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="psd_e" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="f_pwm_start" name="f_pwm_start">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="300" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="pst_s" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="START&lt;div&gt;f_pwm_start&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="300" x="300" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="pst_b1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="M_ENABLE_PWM_OUT // conecta OC0A al pin" vertex="1">
+          <mxGeometry height="50" width="400" x="250" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="pst_e" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="RETURN" vertex="1">
+          <mxGeometry height="50" width="300" x="300" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="pst_nota" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=14;spacing=8;fillColor=#f5f5f5;strokeColor=#999999;whiteSpace=wrap;" value="&lt;b&gt;f_pwm_start (pwm.c)&lt;/b&gt; - El motor recibe el duty cargado." vertex="1">
+          <mxGeometry height="120" width="440" x="720" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="f_pwm_start_e1" edge="1" parent="1" source="pst_s" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="pst_b1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f_pwm_start_e2" edge="1" parent="1" source="pst_b1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="pst_e" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="f_pwm_stop" name="f_pwm_stop">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="300" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="psp_s" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="START&lt;div&gt;f_pwm_stop&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="300" x="300" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="psp_b1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="M_DISABLE_PWM_OUT // desconecta OC0A, PWMO en bajo" vertex="1">
+          <mxGeometry height="50" width="400" x="250" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="psp_e" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="RETURN" vertex="1">
+          <mxGeometry height="50" width="300" x="300" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="psp_nota" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=14;spacing=8;fillColor=#f5f5f5;strokeColor=#999999;whiteSpace=wrap;" value="&lt;b&gt;f_pwm_stop (pwm.c)&lt;/b&gt; - El motor queda sin tension." vertex="1">
+          <mxGeometry height="120" width="440" x="720" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="f_pwm_stop_e1" edge="1" parent="1" source="psp_s" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="psp_b1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f_pwm_stop_e2" edge="1" parent="1" source="psp_b1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="psp_e" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
